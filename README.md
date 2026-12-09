@@ -6,6 +6,8 @@ olan ve olmayan) bir bilgisayar destekli ilaç tasarımı (CADD) atölyesinin ma
 Atölye **NEXUS Sempozyumu-II** kapsamında hazırlanmıştır
 (10 Aralık 2026, İstanbul Sağlık ve Teknoloji Üniversitesi).
 
+**Yazar:** Dr. Öğr. Üyesi Ersin Gündeğer, İSTÜN Eczacılık Fakültesi, Hesaplamalı Biyokimya Grubu (CoBiG)
+
 **Atölye sayfası:** https://egundeger.github.io/cadd-nexus-2026/
 
 ## İçerik
@@ -65,3 +67,11 @@ Depoya henüz bir lisans dosyası eklenmedi. Öneri:
 
 Kaynaklardaki bulgular, ilgili yayınların kendi lisanslarına tabidir; sayfada
 APA biçiminde DOI'leriyle verilmiştir.
+
+## Atıf
+
+Gündeğer, E. (2026). *Bir molekülün yolculuğu: Bilgisayar destekli ilaç tasarımı
+atölyesi* [Öğretim materyali]. İSTÜN Eczacılık Fakültesi, CoBiG.
+https://github.com/egundeger/cadd-nexus-2026
+
+Materyal yapay zekâ desteğiyle hazırlanmış ve öğretim üyesi tarafından denetlenmiştir.
