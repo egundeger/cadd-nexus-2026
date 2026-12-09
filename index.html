@@ -25,6 +25,10 @@
   --uyari:#8a6400;
   --kritik:#9b2226;
   --golge:0 1px 2px rgba(21,32,43,.06), 0 8px 24px rgba(21,32,43,.05);
+  --tuzak-dolgu:#fdf2f2;
+  --bant-dolgu:#15202b;
+  --bant-et:#8fb6b7;
+  --bant-yz:#e6ecf1;
   --display:"Newsreader", Georgia, "Times New Roman", serif;
   --govde:"Source Sans 3", -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
@@ -43,11 +47,19 @@
     --iyi:#62c38c;
     --uyari:#d6ab4a;
     --kritik:#f0898c;
+    --tuzak-dolgu:#2b1c20;
+    --bant-dolgu:#0a1016;
+    --bant-et:#4fc4c4;
+    --bant-yz:#e6ecf1;
     --golge:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"]{
+  --tuzak-dolgu:#2b1c20;
+  --bant-dolgu:#0a1016;
+  --bant-et:#4fc4c4;
+  --bant-yz:#e6ecf1;
   --kagit:#10171d;
   --yuzey:#161f27;
   --yuzey-2:#1d2832;
@@ -165,7 +177,8 @@ section.bol{
 ul,ol{padding-left:1.25em}
 li{margin:.3em 0}
 .sade{list-style:none; padding:0}
-.sade li{display:flex; gap:9px; align-items:flex-start}
+.sade li{display:flex; gap:9px; align-items:flex-start; min-width:0}
+.sade li, .sade li *{min-width:0; overflow-wrap:anywhere}
 .sade li::before{content:"—"; color:var(--vurgu); flex:none}
 
 /* kartlar */
@@ -178,6 +191,72 @@ li{margin:.3em 0}
 .kart .mini{font-size:.86rem; color:var(--metin-sessiz)}
 .serit-ust{border-top:3px solid var(--vurgu)}
 .serit-bakir{border-top:3px solid var(--bakir)}
+
+/* ---------- bar ayracı ---------- */
+.icerik p, .icerik li, .icerik td, .icerik th, .icerik h1, .icerik h2, .icerik h3,
+.kart, .not, .ozet, .mini{overflow-wrap:break-word}
+@media (max-width:820px){ .icerik p, .icerik li, .icerik td, .icerik th{hyphens:auto} }
+.sema-sar{margin:18px 0; border:1px solid var(--cizgi); border-radius:12px; background:var(--yuzey);
+  padding:14px 14px 10px; box-shadow:var(--golge); overflow-x:auto; -webkit-overflow-scrolling:touch}
+.sema{width:100%; height:auto; display:block}
+.sema-not{font-size:.78rem; color:var(--metin-sessiz); margin:8px 2px 0}
+.sema-kaydir{display:none; font-size:.76rem; color:var(--metin-sessiz); margin:6px 2px 0}
+@media (max-width:820px){ .sema{min-width:760px} .sema-kaydir{display:block} }
+@media print{ .sema-sar{box-shadow:none; break-inside:avoid} }
+.bar-ayrac{width:1px; align-self:stretch; background:var(--cizgi); margin:0 3px}
+
+/* ---------- sunum / eğitmen modu ---------- */
+body.mod-sunum .not.hoca,
+body.mod-sunum .not.derin,
+body.mod-sunum #kesme,
+body.mod-sunum #dnot,
+body.mod-sunum #dderin,
+body.mod-sunum #sunumPencere,
+body.mod-sunum .ray{display:none !important}
+body.mod-sunum .sayfa{grid-template-columns:minmax(0,1fr); max-width:1080px}
+body.mod-sunum{font-size:1.1rem}
+body.mod-sunum .mini{font-size:.95rem}
+body.mod-sunum .mol3d canvas{height:380px}
+body.mod-sunum .mol3d.genis canvas{height:500px}
+body.mod-sunum .bol{padding-top:30px}
+body.mod-sunum .marka span::after{content:" · sunum"; color:var(--vurgu)}
+body.mod-sunum .butce{display:none}
+/* eğitmen modunda ince bir işaret */
+body:not(.mod-sunum) #mod::before{content:"◧ "; color:var(--metin-sessiz)}
+body.mod-sunum #mod::before{content:"◨ "; color:var(--vurgu)}
+
+/* ---------- telefon ve tablet ---------- */
+@media (max-width:820px){
+  .bar-ic{flex-wrap:wrap; gap:8px 10px; padding:9px 12px}
+  .marka{flex:1 1 100%; font-size:.95rem}
+  .marka span{display:block; font-size:.74rem}
+  .saat{order:2}
+  .dugmeler{order:3; flex-wrap:wrap; gap:6px; width:100%}
+  .dugmeler .btn{font-size:.78rem; padding:5px 9px}
+  .bar-ayrac{display:none}
+  .izgara.i2{grid-template-columns:minmax(0,1fr) !important}
+  .kunye{gap:12px; padding:12px 14px}
+  .kunye .nx{width:150px}
+  .mol3d canvas{height:260px}
+  .mol3d.genis canvas{height:300px}
+  .mol3d .dugmeler{gap:6px}
+  .mol3d .ipucu{margin-left:0; flex-basis:100%}
+  .mol3d .olcum{gap:8px; font-size:.76rem}
+  h1{font-size:2rem !important}
+  .sayfa{padding:0 12px 56px}
+  .bol-bas{flex-wrap:wrap; gap:6px}
+  .not{font-size:.9rem}
+}
+@media (max-width:520px){
+  .saat{gap:10px}
+  .kalan{font-size:1.4rem}
+  .mol3d canvas{height:230px}
+  .kunye .nx{width:128px}
+  table{font-size:.8rem}
+}
+/* dokunmatikte yatay kaydırılabilir tablolar */
+.tablo-sar{overflow-x:auto; -webkit-overflow-scrolling:touch}
+
 .rozet-ek{background:var(--yuzey-2) !important; color:var(--metin-sessiz) !important; border:1px dashed var(--cizgi)}
 /* --- sempozyum kunyesi --- */
 .kunye{display:flex; align-items:center; gap:20px; flex-wrap:wrap;
@@ -193,7 +272,7 @@ li{margin:.3em 0}
 .mol3d{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:12px; box-shadow:var(--golge); overflow:hidden}
 .mol3d header{padding:12px 16px 10px; border-bottom:1px solid var(--cizgi)}
 .mol3d header h3{margin:0 0 3px; font-size:1.02rem}
-.mol3d .sahne{position:relative; background:linear-gradient(180deg,#fbfcfd,#eef1f3)}
+.mol3d .sahne{position:relative; background:linear-gradient(180deg, var(--yuzey), var(--yuzey-2))}
 .mol3d canvas{display:block; width:100%; height:300px; cursor:grab; touch-action:none}
 .mol3d canvas:active{cursor:grabbing}
 .mol3d .dugmeler{display:flex; gap:8px; flex-wrap:wrap; padding:10px 16px; border-top:1px solid var(--cizgi); align-items:center}
@@ -209,6 +288,7 @@ li{margin:.3em 0}
 .mol3d .dugmeler .ayrac{width:1px; align-self:stretch; background:var(--cizgi); margin:0 2px}
 .mol3d .dugmeler button[disabled]{opacity:.42; cursor:not-allowed}
 @media print{ .mol3d .sahne{height:auto} .mol3d canvas{height:240px} }
+td.grup, .bol td.grup{background:var(--yuzey-2); font-size:.76rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; color:var(--metin-sessiz)}
 .kaynakca ol{margin:0; padding-left:1.25em}
 .kaynakca li{margin:0 0 10px; font-size:.88rem; line-height:1.5; color:var(--metin)}
 .kaynakca a{color:var(--vurgu); text-decoration:none; border-bottom:1px solid var(--vurgu-soluk); word-break:break-word}
@@ -318,6 +398,10 @@ footer.alt p{max-width:72ch}
       <button class="btn" id="sifirla">Sıfırla</button>
       <button class="btn" id="dnot" aria-pressed="true">Hoca notları</button>
       <button class="btn" id="dderin" aria-pressed="true">İleri notlar</button>
+      <span class="bar-ayrac"></span>
+      <button class="btn" id="mod" title="Sunum modu: hoca notları ve süre planı gizlenir, yazı büyür">Sunum modu</button>
+      <button class="btn" id="sunumPencere" title="İkinci bir pencerede sunum modunu açar — onu projektöre verin">Sunum penceresi</button>
+      <button class="btn" id="tema" title="Aydınlık / karanlık tema" aria-label="Temayı değiştir">Karanlık</button>
     </div>
   </div>
   <div class="serit"><i id="serit"></i></div>
@@ -371,6 +455,175 @@ footer.alt p{max-width:72ch}
       </div>
 
       <p class="ozet">İlaç tasarımı doğrusal bir boru hattı değil, her birinde “devam mı, dur mu” diye sorulan bir karar zinciridir. Kapı geçilmeden sonraki aşamaya geçilmez; geri dönmek yöntemin parçasıdır.</p>
+
+      <div class="sema-sar">
+        <svg class="sema" viewBox="0 0 1180 444" role="img" aria-label="Altı aşama, altı karar kapısı ve her kapının tipik tuzağı" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .asama{fill:var(--yuzey); stroke:var(--cizgi); stroke-width:1}
+  .kapi{fill:var(--vurgu-soluk); stroke:var(--vurgu); stroke-width:1; stroke-opacity:.45}
+  .tuzak{fill:var(--tuzak-dolgu); stroke:var(--kritik); stroke-width:1; stroke-opacity:.4}
+  .bant{fill:var(--bant-dolgu); stroke:none}
+  .ok{stroke:var(--metin-sessiz); stroke-width:1.3; fill:none; stroke-opacity:.6}
+  .okbas{fill:var(--metin-sessiz); fill-opacity:.6}
+  .kesik{stroke:var(--kritik); stroke-width:1; stroke-dasharray:5 4; stroke-opacity:.5}
+  text{font-family:var(--govde); fill:var(--metin)}
+  .ray-et{font-size:9.5px; letter-spacing:.09em; fill:var(--metin-sessiz); text-transform:uppercase; font-weight:600}
+  .asama-no{font-size:13px; font-weight:700; fill:var(--vurgu)}
+  .asama-ad{font-size:12px; font-weight:700}
+  .asama-alt{font-size:10px; fill:var(--metin-sessiz)}
+  .kapi-yz{font-size:10.5px; fill:var(--metin)}
+  .tuzak-yz{font-size:10.5px; fill:var(--kritik)}
+  .bant-et{font-size:9.5px; letter-spacing:.09em; font-weight:700; fill:var(--bant-et)}
+  .bant-yz{font-size:11.5px; fill:var(--bant-yz)}
+  .kesik-yz{font-size:10px; fill:var(--kritik); fill-opacity:.85}
+</style>
+
+<rect class="bant" x="24.0" y="0" width="1132.0" height="46" rx="8"/>
+<text class="bant-et" x="40.0" y="20" text-anchor="start">
+<tspan x="40.0" dy="0">ÜSTTE DURAN TEK ŞEY</tspan>
+</text>
+<text class="bant-yz" x="40.0" y="36" text-anchor="start">
+<tspan x="40.0" dy="0">CADD molekül bulma işi değil; neyi denemeyeceğimize erkenden karar verme işidir. Kapı geçilmeden sonraki aşamaya geçilmez.</tspan>
+</text>
+<text class="ray-et" x="24" y="58">AŞAMA</text>
+<rect class="asama" x="24.0" y="64" width="178.7" height="84" rx="8"/>
+<text class="asama-no" x="35.0" y="83">1</text>
+<text class="asama-ad" x="35.0" y="101" text-anchor="start">
+<tspan x="35.0" dy="0">Hastalık → hedef</tspan>
+</text>
+<text class="asama-alt" x="35.0" y="120" text-anchor="start">
+<tspan x="35.0" dy="0">Genetik kanıt, yolak bağlamı,</tspan>
+<tspan x="35.0" dy="12">ifade</tspan>
+</text>
+<rect class="asama" x="214.7" y="64" width="178.7" height="84" rx="8"/>
+<text class="asama-no" x="225.7" y="83">2</text>
+<text class="asama-ad" x="225.7" y="101" text-anchor="start">
+<tspan x="225.7" dy="0">Hedefin 3B yapısı</tspan>
+</text>
+<text class="asama-alt" x="225.7" y="120" text-anchor="start">
+<tspan x="225.7" dy="0">Kristal / kriyo-EM, yoksa</tspan>
+<tspan x="225.7" dy="12">tahmin</tspan>
+</text>
+<rect class="asama" x="405.3" y="64" width="178.7" height="84" rx="8"/>
+<text class="asama-no" x="416.3" y="83">3</text>
+<text class="asama-ad" x="416.3" y="101" text-anchor="start">
+<tspan x="416.3" dy="0">Molekül havuzu → tarama</tspan>
+</text>
+<text class="asama-alt" x="416.3" y="120" text-anchor="start">
+<tspan x="416.3" dy="0">Kütüphane, ligand hazırlığı,</tspan>
+<tspan x="416.3" dy="12">yerleştirme</tspan>
+</text>
+<rect class="asama" x="596.0" y="64" width="178.7" height="84" rx="8"/>
+<text class="asama-no" x="607.0" y="83">4</text>
+<text class="asama-ad" x="607.0" y="101" text-anchor="start">
+<tspan x="607.0" dy="0">Hit → doğrulama</tspan>
+</text>
+<text class="asama-alt" x="607.0" y="120" text-anchor="start">
+<tspan x="607.0" dy="0">Biyokimyasal ve hücresel test</tspan>
+</text>
+<rect class="asama" x="786.7" y="64" width="178.7" height="84" rx="8"/>
+<text class="asama-no" x="797.7" y="83">5</text>
+<text class="asama-ad" x="797.7" y="101" text-anchor="start">
+<tspan x="797.7" dy="0">Lead optimizasyonu</tspan>
+</text>
+<text class="asama-alt" x="797.7" y="120" text-anchor="start">
+<tspan x="797.7" dy="0">Beş eksende eşzamanlı pazarlık</tspan>
+</text>
+<rect class="asama" x="977.3" y="64" width="178.7" height="84" rx="8"/>
+<text class="asama-no" x="988.3" y="83">6</text>
+<text class="asama-ad" x="988.3" y="101" text-anchor="start">
+<tspan x="988.3" dy="0">Aday → klinik</tspan>
+</text>
+<text class="asama-alt" x="988.3" y="120" text-anchor="start">
+<tspan x="988.3" dy="0">Toksikoloji, formülasyon, CMC,</tspan>
+<tspan x="988.3" dy="12">doz</tspan>
+</text>
+<path class="ok" d="M 113.3 150 L 113.3 164"/><path class="okbas" d="M 109.3 163 L 117.3 163 L 113.3 170 Z"/>
+<path class="ok" d="M 304.0 150 L 304.0 164"/><path class="okbas" d="M 300.0 163 L 308.0 163 L 304.0 170 Z"/>
+<path class="ok" d="M 494.7 150 L 494.7 164"/><path class="okbas" d="M 490.7 163 L 498.7 163 L 494.7 170 Z"/>
+<path class="ok" d="M 685.3 150 L 685.3 164"/><path class="okbas" d="M 681.3 163 L 689.3 163 L 685.3 170 Z"/>
+<path class="ok" d="M 876.0 150 L 876.0 164"/><path class="okbas" d="M 872.0 163 L 880.0 163 L 876.0 170 Z"/>
+<path class="ok" d="M 1066.7 150 L 1066.7 164"/><path class="okbas" d="M 1062.7 163 L 1070.7 163 L 1066.7 170 Z"/>
+<text class="ray-et" x="24" y="167">KARAR KAPISI</text>
+<rect class="kapi" x="24.0" y="172" width="178.7" height="86" rx="8"/>
+<text class="kapi-yz" x="35.0" y="194" text-anchor="start">
+<tspan x="35.0" dy="0">Bu hedefi değiştirmek</tspan>
+<tspan x="35.0" dy="13">hastalığı değiştirir mi,</tspan>
+<tspan x="35.0" dy="13">kanıt insandan mı geliyor?</tspan>
+</text>
+<rect class="kapi" x="214.7" y="172" width="178.7" height="86" rx="8"/>
+<text class="kapi-yz" x="225.7" y="194" text-anchor="start">
+<tspan x="225.7" dy="0">Neyi sildiniz, neyi</tspan>
+<tspan x="225.7" dy="13">tuttunuz? Ölçütünüz yazılı</tspan>
+<tspan x="225.7" dy="13">mı?</tspan>
+</text>
+<rect class="kapi" x="405.3" y="172" width="178.7" height="86" rx="8"/>
+<text class="kapi-yz" x="416.3" y="194" text-anchor="start">
+<tspan x="416.3" dy="0">Yöntem molekülden önce</tspan>
+<tspan x="416.3" dy="13">sınandı mı? Redocking RMSD &lt;</tspan>
+<tspan x="416.3" dy="13">2 Å?</tspan>
+</text>
+<rect class="kapi" x="596.0" y="172" width="178.7" height="86" rx="8"/>
+<text class="kapi-yz" x="607.0" y="194" text-anchor="start">
+<tspan x="607.0" dy="0">Tahmin edilen sıralama,</tspan>
+<tspan x="607.0" dy="13">ölçülen aktiviteyle örtüştü</tspan>
+<tspan x="607.0" dy="13">mü?</tspan>
+</text>
+<rect class="kapi" x="786.7" y="172" width="178.7" height="86" rx="8"/>
+<text class="kapi-yz" x="797.7" y="194" text-anchor="start">
+<tspan x="797.7" dy="0">Hangi eksenden ne kadar</tspan>
+<tspan x="797.7" dy="13">feragat edildi, gerekçesi</tspan>
+<tspan x="797.7" dy="13">yazılı mı?</tspan>
+</text>
+<rect class="kapi" x="977.3" y="172" width="178.7" height="86" rx="8"/>
+<text class="kapi-yz" x="988.3" y="194" text-anchor="start">
+<tspan x="988.3" dy="0">Hedef dokuda yeterli</tspan>
+<tspan x="988.3" dy="13">derişim, kabul edilebilir</tspan>
+<tspan x="988.3" dy="13">güvenlikle sağlanır mı?</tspan>
+</text>
+<text class="ray-et" x="24" y="269">TİPİK TUZAK</text>
+<rect class="tuzak" x="24.0" y="274" width="178.7" height="58" rx="8"/>
+<text class="tuzak-yz" x="35.0" y="296" text-anchor="start">
+<tspan x="35.0" dy="0">Hedef yerine molekülle</tspan>
+<tspan x="35.0" dy="13">başlamak</tspan>
+</text>
+<rect class="tuzak" x="214.7" y="274" width="178.7" height="58" rx="8"/>
+<text class="tuzak-yz" x="225.7" y="296" text-anchor="start">
+<tspan x="225.7" dy="0">Yapı hazırlığını “temizlik”</tspan>
+<tspan x="225.7" dy="13">sanmak</tspan>
+</text>
+<rect class="tuzak" x="405.3" y="274" width="178.7" height="58" rx="8"/>
+<text class="tuzak-yz" x="416.3" y="296" text-anchor="start">
+<tspan x="416.3" dy="0">Validasyonsuz sıralama</tspan>
+<tspan x="416.3" dy="13">yapmak</tspan>
+</text>
+<rect class="tuzak" x="596.0" y="274" width="178.7" height="58" rx="8"/>
+<text class="tuzak-yz" x="607.0" y="296" text-anchor="start">
+<tspan x="607.0" dy="0">Tek bir okumaya “hit” demek</tspan>
+</text>
+<rect class="tuzak" x="786.7" y="274" width="178.7" height="58" rx="8"/>
+<text class="tuzak-yz" x="797.7" y="296" text-anchor="start">
+<tspan x="797.7" dy="0">Gücü yağlılıkla satın almak</tspan>
+</text>
+<rect class="tuzak" x="977.3" y="274" width="178.7" height="58" rx="8"/>
+<text class="tuzak-yz" x="988.3" y="296" text-anchor="start">
+<tspan x="988.3" dy="0">Biyoyararlanımı bağlamsız</tspan>
+<tspan x="988.3" dy="13">kusur saymak</tspan>
+</text>
+<path class="kesik" d="M 24 348 L 1156 348"/>
+<text class="kesik-yz" x="590.0" y="364" text-anchor="middle">
+<tspan x="590.0" dy="0">kapı geçilmezse ileri gidilmez: bir önceki aşamaya dönülür ve karar yazılı gerekçeyle değiştirilir</tspan>
+</text>
+<rect class="bant" x="24.0" y="376" width="1132.0" height="44" rx="8"/>
+<text class="bant-et" x="40.0" y="395" text-anchor="start">
+<tspan x="40.0" dy="0">HER ADIMIN ALTINDA DURAN TEK ŞEY</tspan>
+</text>
+<text class="bant-yz" x="40.0" y="410" text-anchor="start">
+<tspan x="40.0" dy="0">yazılım · sürüm · parametre · rastgele tohum · tarih — yazılmadıysa sonuç savunulamaz, tekrarlanamaz</tspan>
+</text></svg>
+        <p class="sema-kaydir">↔ Şemayı yatay kaydırarak görebilirsiniz.</p>
+        <p class="sema-not">Okuma sırası: üstteki bant → aşama satırı → kapı satırı → tuzak satırı → alttaki kayıt bandı.</p>
+      </div>
 
       <div class="akis">
         <div class="adim"><div class="nokta">1</div><div class="govde">
@@ -545,6 +798,60 @@ footer.alt p{max-width:72ch}
         </table>
       </div>
 
+      <div class="sema-sar">
+        <svg class="sema" viewBox="0 0 1180 542" role="img" aria-label="Sanal tarama hunisi: kütüphaneden lead'e kadar eleme basamakları" xmlns="http://www.w3.org/2000/svg"><style>
+ .hun{stroke:var(--vurgu); stroke-opacity:.35; stroke-width:1}
+ .h0{fill:var(--yuzey-2)} .h1{fill:var(--vurgu-soluk)} .h2{fill:var(--vurgu-soluk)}
+ .h3{fill:var(--vurgu-soluk)} .h4{fill:var(--bant-dolgu); stroke:none}
+ .ok2{stroke:var(--metin-sessiz); stroke-width:1.3; fill:none; stroke-opacity:.55}
+ .ok2b{fill:var(--metin-sessiz); fill-opacity:.55}
+ .uyari-k{fill:var(--tuzak-dolgu); stroke:var(--kritik); stroke-width:1; stroke-opacity:.4}
+ text{font-family:var(--govde); fill:var(--metin)}
+ .bas{font-size:14px; font-weight:700; font-family:var(--display)}
+ .alt2{font-size:10.5px; fill:var(--metin-sessiz)}
+ .hun-ad{font-size:12.5px; font-weight:700}
+ .hun-alt{font-size:10px; fill:var(--metin-sessiz)}
+ .hun-sayi{font-size:16px; font-weight:700; font-family:var(--display); fill:var(--vurgu)}
+ .h4 ~ .hun-ad{fill:var(--bant-yz)}
+ .uyari-y{font-size:11.5px; font-weight:700; fill:var(--kritik)}
+ .uyari-y2{font-size:10.5px; fill:var(--metin)}
+</style>
+<text class="bas" x="24" y="16">Sanal taramada huni: her basamak bir eleme kararıdır</text>
+<text class="alt2" x="24" y="34">Kazanç skorlama fonksiyonunun iyileşmesinden değil, örneklenen kimyasal uzayın büyümesinden gelir (Lyu ve ark., 2019).</text>
+<rect class="hun h0" x="24.0" y="52" width="1132.0" height="64" rx="9"/>
+<text class="hun-ad" x="40.0" y="77">Sanal kütüphane</text>
+<text class="hun-alt" x="40.0" y="95">istek üzerine sentezlenebilen bileşikler</text>
+<text class="hun-sayi" x="1140.0" y="90" text-anchor="end">10⁶ – 10⁹</text>
+<path class="ok2" d="M 590.0 116 L 590.0 130"/>
+<path class="ok2b" d="M 586.0 129 L 594.0 129 L 590.0 135 Z"/>
+<rect class="hun h1" x="182.5" y="136" width="815.0" height="64" rx="9"/>
+<text class="hun-ad" x="198.5" y="161">Yerleştirme sonrası</text>
+<text class="hun-alt" x="198.5" y="179">skora göre sıralanan üst dilim</text>
+<text class="hun-sayi" x="981.5" y="174" text-anchor="end">10³ – 10⁴</text>
+<path class="ok2" d="M 590.0 200 L 590.0 214"/>
+<path class="ok2b" d="M 586.0 213 L 594.0 213 L 590.0 219 Z"/>
+<rect class="hun h2" x="307.0" y="220" width="566.0" height="64" rx="9"/>
+<text class="hun-ad" x="323.0" y="245">Satın alınan / sentezlenen</text>
+<text class="hun-alt" x="323.0" y="263">gerçekten teste giren</text>
+<text class="hun-sayi" x="857.0" y="258" text-anchor="end">10¹ – 10²</text>
+<path class="ok2" d="M 590.0 284 L 590.0 298"/>
+<path class="ok2b" d="M 586.0 297 L 594.0 297 L 590.0 303 Z"/>
+<rect class="hun h3" x="408.9" y="304" width="362.2" height="64" rx="9"/>
+<text class="hun-ad" x="424.9" y="329">Doğrulanmış hit</text>
+<text class="hun-alt" x="424.9" y="347">doz–yanıt + ortogonal test + temiz</text>
+<text class="hun-sayi" x="755.1" y="342" text-anchor="end">10⁰ – 10¹</text>
+<path class="ok2" d="M 590.0 368 L 590.0 382"/>
+<path class="ok2b" d="M 586.0 381 L 594.0 381 L 590.0 387 Z"/>
+<rect class="hun h4" x="488.1" y="388" width="203.8" height="64" rx="9"/>
+<text class="hun-ad" x="504.1" y="413">Lead</text>
+<text class="hun-alt" x="504.1" y="431">LE ve LLE taşıyan, SAR&#x27;a açık seri</text>
+<text class="hun-sayi" x="675.9" y="426" text-anchor="end">1</text>
+<rect class="uyari-k" x="24" y="472" width="1132" height="46" rx="9"/>
+<text class="uyari-y" x="40" y="492">Huninin her daralması bir karardır, bir ölçüm değil.</text>
+<text class="uyari-y2" x="40" y="508">İlk iki basamağın tamamı tahmine dayanır; ölçüm ancak üçüncü basamakta başlar. Skor, basamaklar arasında sıralama yapar — afinite vermez.</text></svg>
+        <p class="sema-kaydir">↔ Şemayı yatay kaydırarak görebilirsiniz.</p>
+      </div>
+
       <div class="izgara i2">
         <div class="kart serit-ust">
           <h3>Hit triyajı: elemeden önce temizlik</h3>
@@ -696,7 +1003,7 @@ footer.alt p{max-width:72ch}
       </div>
 
       <div class="not derin"><span class="b">İleri not · 2026 durumu, ezbersiz</span>
-        “AlphaFold yapı sorununu çözdü” cümlesi artık eksik. Ortak-katlama (co-folding) yöntemleri protein–ligand komplekslerini doğrudan üretiyor, ama iki bağımsız değerlendirme birbirini tamamlayan iki uyarı veriyor. Škrinjar ve ark. (2026), eğitim kesme tarihinden sonra yayımlanan 2.600 yüksek çözünürlüklü sistemden oluşan bir ölçüt kümesiyle, güncel ortak-katlama yöntemlerinin ligand pozlarını büyük ölçüde <b>ezberlediğini</b> ve bunun <i>de novo</i> tasarım için kullanımlarını sınırladığını gösterdi. Kim ve ark. (2026, <b>hakem değerlendirmesinden geçmemiş ön-baskı</b>), SARS-CoV-2 Mac1 üzerinde AF3 ve Chai-1'in pozların ~%70'ini 2 Å altında yerleştirdiğini (DOCK3.7 için %40) bildirdi; buna karşılık aynı yöntemler sanal taramada gerçek bağlayıcıyı çeldiricilerden ayırmada docking'i geçemedi ve büyük konformasyonel değişimleri kaçırdı. Pratik okuma: ortak-katlama poz üretimi ve seri optimizasyonu için umut verici, çeşitli kütüphanelerin taranması için henüz docking'in yerine geçmiyor — ve her iki durumda da bu bölümdeki hazırlık kararları ortadan kalkmıyor.
+        “AlphaFold yapı sorununu çözdü” cümlesi artık eksik. Ortak-katlama (co-folding) yöntemleri protein–ligand komplekslerini doğrudan üretiyor, ama iki bağımsız değerlendirme birbirini tamamlayan iki uyarı veriyor. Škrinjar ve ark. (2026), eğitim kesme tarihinden sonra yayımlanan 2.600 yüksek çözünürlüklü sistemden oluşan bir ölçüt kümesiyle, güncel ortak-katlama yöntemlerinin ligand pozlarını büyük ölçüde <b>ezberlediğini</b> ve bunun <i>de novo</i> tasarım için kullanımlarını sınırladığını gösterdi. Kim ve ark. (2026) ise, eğitim kesme tarihinden sonra çözülmüş <b>489 SARS-CoV-2 Mac1–ligand kompleksi</b> üzerinde ileriye dönük bir değerlendirme yaptı: AlphaFold3, Boltz-2 ve Chai-1'in her biri pozların <b>%50'den fazlasını</b> 2 Å'in altında yeniden üretti. Fakat aynı makale iki şeyi daha gösterdi. Birincisi, ligand bağlanmasını kararlı kılan büyük konformasyonel değişimler (peptit çevrilmesi, geniş halka açılması) yöntemlerce <b>yakalanamadı</b>. İkincisi — ve bu bölüm için asıl olanı — docking isabet listeleri yeniden skorlandığında, AF3'ün poz güven değerleri gerçek bağlayıcıları yüksek skorlu yanlış pozitiflerden ayırmakta <b>docking skorları kadar başarılı olamadı</b>; Boltz-2'nin afinite tahminleri ise ölçülen potensle en güçlü korelasyonu verdi. Yazarların kendi sonucu: fizik temelli ve derin öğrenme temelli yaklaşımların <i>birleştirilmesi</i>. <b>Pratik okuma:</b> “poz üretmek” ile “bağlayıcıyı ayırt etmek” iki ayrı sorudur ve bir yöntemin birincisinde iyi olması ikincisinde iyi olduğunu göstermez — bu, bu atölyenin “skor ≠ afinite” tezinin 2026 baskısıdır. Her iki durumda da bu bölümdeki hazırlık kararları ortadan kalkmıyor.
       </div>
     </section>
 
@@ -912,6 +1219,54 @@ footer.alt p{max-width:72ch}
     </section>
 
 
+
+    <!-- ============ veri kaynaklari ============ -->
+    <section class="bol" id="veri">
+      <div class="bol-bas">
+        <span class="rozet rozet-ek">Başvuru · saatin dışında</span>
+        <h2>Veri kaynakları: hangi soru için hangisi</h2>
+        <span class="butce tn">atölyeden sonra bakılacak sayfa</span>
+      </div>
+      <p class="ozet">Bu tablo atölyede okunmaz; öğrencinin elinde kalsın diye buradadır. Her satırda kaynağın <b>ne verdiği</b> ve <b>nerede sessizce yanılttığı</b> birlikte yazılıdır — ikincisi olmadan birincisi işe yaramaz.</p>
+
+      <div class="tablo-sar">
+        <table>
+          <thead><tr><th>Kaynak</th><th>Ne verir</th><th>Nerede dikkat</th></tr></thead>
+          <tbody>
+            <tr><td colspan="3" class="grup">Hedef seçimi ve biyoloji</td></tr>
+            <tr><td><b>Open Targets</b></td><td>Hastalık–hedef kanıtını (genetik, ifade, literatür, bilinen ilaç) tek yerde toplar</td><td>Birleşik skor bir özettir; alt kanıt türlerine bakmadan karar vermeyin</td></tr>
+            <tr><td><b>UniProt</b></td><td>Dizi, alan yapısı, izoform, translasyon sonrası değişimler</td><td>Kanonik izoform, hedef dokudaki baskın izoform olmayabilir</td></tr>
+            <tr><td><b>Human Protein Atlas</b></td><td>Doku ve hücre düzeyinde ifade, hücre içi konum</td><td>Antikor temelli verinin özgüllüğü sınırlıdır; RNA ve protein verisi ayrışabilir</td></tr>
+            <tr><td><b>DepMap</b></td><td>Kanser hücre hatlarında CRISPR/RNAi bağımlılığı</td><td>Hücre hattı bağımlılığı hastadaki tümöre doğrudan taşınmaz</td></tr>
+
+            <tr><td colspan="3" class="grup">Yapı</td></tr>
+            <tr><td><b>RCSB PDB</b></td><td>Deneysel protein ve kompleks yapıları</td><td>Çözünürlük, eksik kalıntı, alternatif konformasyon, kristalizasyon katkısı — hepsi kontrol edilir</td></tr>
+            <tr><td><b>AlphaFold DB</b></td><td>Tahmin edilen yapılar, kalıntı başına güven (pLDDT)</td><td>Düşük pLDDT bölgelerde cep geometrisi güvenilmez; yan zincir konformasyonu yerleştirme için zayıf halkadır</td></tr>
+            <tr><td><b>PDBbind, BindingMOAD</b></td><td>Afinite etiketli protein–ligand kompleksleri</td><td>Kıyaslama için kullanılır; eğitim ve test kümesi arasında sızıntıya dikkat</td></tr>
+
+            <tr><td colspan="3" class="grup">Bileşik ve aktivite</td></tr>
+            <tr><td><b>ChEMBL</b></td><td>Literatürden elle derlenmiş biyoaktivite: IC<sub>50</sub>, K<sub>i</sub>, EC<sub>50</sub>, hedef eşlemesi</td><td>Farklı test koşullarından gelen değerler doğrudan karşılaştırılmaz; güven skoru ve test tanımı okunur</td></tr>
+            <tr><td><b>BindingDB</b></td><td>Ölçülmüş bağlanma afiniteleri</td><td>Aynı uyarı: protokol okunmadan iki sayı yan yana konmaz</td></tr>
+            <tr><td><b>PubChem</b></td><td>Bileşik kimliği, biyoanaliz sonuçları, satıcı bilgisi</td><td>Depolanan veri hakem süzgecinden geçmez; kaynağına bakılır</td></tr>
+            <tr><td><b>ZINC ve istek üzerine sentezlenen koleksiyonlar</b></td><td>Sanal tarama için hazırlanmış, satın alınabilir kütüphaneler</td><td>Sentezlenebilirlik bir vaattir, garanti değil; teslim süresi ve başarı oranı değişir</td></tr>
+            <tr><td><b>Chemical Probes Portal, Probes &amp; Drugs</b></td><td>Kimyasal probların seçicilik ve kalite değerlendirmesi</td><td>“Prob” diye anılan her molekül seçici değildir; hedef dışı etkiler burada görülür</td></tr>
+
+            <tr><td colspan="3" class="grup">İlaç, klinik ve düzenleyici bilgi</td></tr>
+            <tr><td><b>DrugBank</b></td><td>Onaylı ilaçlar, hedefleri, etkileşimleri, farmakokinetik özetleri</td><td>Ticari kullanım lisans gerektirir; özet veriler birincil kaynak değildir</td></tr>
+            <tr><td><b>ClinicalTrials.gov</b></td><td>İnsanda ne denenmiş, hangi uç nokta, hangi faz, hangi sonuç</td><td>Kayıt yükümlülüğü var ama sonuç yüklenmesi her zaman tam ve güncel değil</td></tr>
+            <tr><td><b>TİTCK · EMA · FDA ürün bilgileri</b></td><td>Ruhsatlı ürünün onaylı kısa ürün bilgisi ve değerlendirme raporları</td><td>Endikasyon, doz ve uyarılar ülkeye göre farklılaşabilir; hangi otoritenin metni olduğu yazılır</td></tr>
+
+            <tr><td colspan="3" class="grup">Tahmin araçları</td></tr>
+            <tr><td><b>SwissADME, pkCSM, ADMETlab türü araçlar</b></td><td>Fizikokimyasal tanımlayıcılar ve ADMET uç noktası tahminleri</td><td>Uygulanabilirlik alanı dışında <b>sessizce</b> hata üretirler; eğitim kümesinin kimyasal uzayına bağımlıdırlar. Çıktı ölçüm değil tahmindir ve araç adı, sürümü, erişim tarihiyle birlikte yazılır</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="not hoca"><span class="b">Hoca notu · bu tablo neden böyle kurgulandı</span>
+        Öğrenciye “şu veritabanını kullan” demek işe yaramıyor; iki sütun birlikte okunduğunda işe yarıyor. Sınıfa tek soru sorun: <b>“Bu tablodaki hangi kaynaklar ölçüm verir, hangileri tahmin verir?”</b> Ölçüm verenler: PDB, ChEMBL, BindingDB, ClinicalTrials.gov. Tahmin verenler: AlphaFold DB, ADMET araçları, Open Targets'ın birleşik skoru. Bu ayrım, bütün atölyenin kapanış tablosundaki “ölçüm ↔ tahmin” satırının ta kendisidir.
+      </div>
+    </section>
+
     <!-- ============ kaynakca ============ -->
     <section class="bol kaynakca" id="kaynaklar">
       <div class="bol-bas">
@@ -919,9 +1274,9 @@ footer.alt p{max-width:72ch}
         <h2>Sayfada atıf yapılan çalışmalar</h2>
         <span class="butce tn">APA 7</span>
       </div>
-      <p class="ozet">Aşağıdaki künyeler doğrulanmıştır. Sayfadaki diğer sayısal eşikler ve ilaç örnekleri öğretim amacıyla, yaygın literatür değerleriyle verilmiştir ve ayrıca doğrulanmalıdır.</p>
+      <p class="ozet">Aşağıdaki künyelerin tamamı doğrulanmıştır ve hepsi hakemli yayındır. Sayfadaki diğer sayısal eşikler ve ilaç örnekleri öğretim amacıyla, yaygın literatür değerleriyle verilmiştir ve ayrıca doğrulanmalıdır.</p>
       <ol>
-        <li>Kim, J., Correy, G. J., Hall, B. W., Rachman, M. M., Mailhot, O., Togo, T., … Fraser, J. S. (2026). <i>Large scale prospective evaluation of co-folding across hundreds of Mac1-ligand complexes and three virtual screens</i> [Ön-baskı]. <a href="https://doi.org/10.64898/2025.12.25.696505">https://doi.org/10.64898/2025.12.25.696505</a> <span class="onbaski">· hakem değerlendirmesinden geçmemiştir</span></li>
+        <li>Kim, J., Correy, G. J., Hall, B. W., Rachman, M. M., Mailhot, O., Togo, T., … Fraser, J. S. (2026). Large-scale prospective evaluation of co-folding across hundreds of Mac1-ligand complexes and three virtual screens. <i>eLife, 15</i>, e110475. <a href="https://doi.org/10.7554/eLife.110475">https://doi.org/10.7554/eLife.110475</a></li>
         <li>Krohn, A., Redshaw, S., Ritchie, J. C., Graves, B. J., &amp; Hatada, M. H. (1991). Novel binding mode of highly potent HIV-proteinase inhibitors incorporating the (R)-hydroxyethylamine isostere. <i>Journal of Medicinal Chemistry, 34</i>(11), 3340–3342. <a href="https://doi.org/10.1021/jm00115a028">https://doi.org/10.1021/jm00115a028</a></li>
         <li>Lam, P. Y. S., Jadhav, P. K., Eyermann, C. J., Hodge, C. N., Ru, Y., Bacheler, L. T., … Erickson-Viitanen, S. (1994). Rational design of potent, bioavailable, nonpeptide cyclic ureas as HIV protease inhibitors. <i>Science, 263</i>(5145), 380–384. <a href="https://doi.org/10.1126/science.8278812">https://doi.org/10.1126/science.8278812</a></li>
         <li>Lyu, J., Wang, S., Balius, T. E., Singh, I., Levit, A., Moroz, Y. S., … Irwin, J. J. (2019). Ultra-large library docking for discovering new chemotypes. <i>Nature, 566</i>(7743), 224–229. <a href="https://doi.org/10.1038/s41586-019-0917-9">https://doi.org/10.1038/s41586-019-0917-9</a></li>
@@ -1035,10 +1390,75 @@ footer.alt p{max-width:72ch}
   ikili("dderin", "gizle-derin");
 
 
+
+  /* ---------- tema ve mod ---------- */
+  var kok=document.documentElement, govde=document.body;
+  /* 3B görüntüleyiciler tema değişiminde yeniden çizilsin */
+  var CIZICILER=[], RENK={}, PAL={};
+  var YARICAP={C:7, O:8, N:8, F:7.5, H:4.5, S:9.5};
+  function paletGuncelle(){
+    var d=karanlikMi();
+    RENK.C = d?"#b3bec9":"#4a5560";  RENK.H = d?"#71808d":"#8fa0ad";
+    RENK.O = d?"#ea7b74":"#c0392b";  RENK.N = d?"#76a0e6":"#2456a6";
+    RENK.F = d?"#5ec98e":"#1f8a4c";  RENK.S = d?"#dcb94f":"#b58900";
+    PAL.cep    = d?"#86939f":"#7d8b98";
+    PAL.iz1    = d?"rgba(79,196,196,.26)":"rgba(15,111,114,.22)";
+    PAL.iz2    = d?"rgba(217,142,85,.26)":"rgba(154,84,35,.20)";
+    PAL.su     = d?"#5aa9ff":"#3399ff";
+    PAL.etiket = d?"#e6ecf1":"#15202b";
+    PAL.vurgu  = d?"#d98e55":"#9a5423";
+    PAL.azot   = d?"#76a0e6":"#2456a6";
+    PAL.artiEksi = {eksi: d?"#ea7b74":"#c0392b", arti: d?"#76a0e6":"#2456a6"};
+  }
+  paletGuncelle();
+  function yenidenCiz(){ paletGuncelle(); CIZICILER.forEach(function(fn){ try{ fn(); }catch(e){} }); }
+  function hafiza(k,v){ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){ return null; } }
+
+  function karanlikMi(){
+    var t=kok.getAttribute("data-theme");
+    if (t==="dark") return true;
+    if (t==="light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  var temaBtn=document.getElementById("tema");
+  function temaYaz(){ temaBtn.textContent = karanlikMi() ? "Aydınlık" : "Karanlık"; }
+  temaBtn.addEventListener("click", function(){
+    var yeni = karanlikMi() ? "light" : "dark";
+    kok.setAttribute("data-theme", yeni); hafiza("cadd-tema", yeni);
+    temaYaz(); yenidenCiz();
+  });
+  (function(){ var k=hafiza("cadd-tema"); if(k) kok.setAttribute("data-theme",k); temaYaz(); })();
+  if (window.matchMedia){
+    try{ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function(){
+      if(!kok.getAttribute("data-theme")){ temaYaz(); yenidenCiz(); } }); }catch(e){}
+  }
+
+  var modBtn=document.getElementById("mod");
+  function modYaz(){
+    var s=govde.classList.contains("mod-sunum");
+    modBtn.textContent = s ? "Eğitmen modu" : "Sunum modu";
+    modBtn.setAttribute("aria-pressed", String(s));
+  }
+  function modAyarla(sunum, kaydet){
+    govde.classList.toggle("mod-sunum", !!sunum);
+    if (kaydet!==false) hafiza("cadd-mod", sunum?"sunum":"egitmen");
+    modYaz(); yenidenCiz();
+  }
+  modBtn.addEventListener("click", function(){ modAyarla(!govde.classList.contains("mod-sunum")); });
+  (function(){
+    if (location.hash==="#sunum"){ modAyarla(true,false); return; }
+    modAyarla(hafiza("cadd-mod")==="sunum", false);
+  })();
+  var spBtn=document.getElementById("sunumPencere");
+  spBtn.addEventListener("click", function(){
+    var u=location.href.split("#")[0]+"#sunum";
+    var w=window.open(u,"caddSunum");
+    if(!w) alert("Tarayıcı yeni pencereyi engelledi. Bu sayfanın açılır pencerelerine izin verin.");
+  });
+
+
   /* ---------- gömülü 3B ligand görüntüleyici (bağımsız, internet gerektirmez) ---------- */
   var YAPILAR = {"ibu_notr":{"atoms":[["C",3.91,0.94,1.1,0],["C",4.0,0.09,-0.17,0],["C",5.47,-0.22,-0.47,0],["C",3.2,-1.22,-0.05,0],["C",1.71,-1.01,0.03,0],["C",1.03,-1.21,1.24,0],["C",-0.36,-1.01,1.32,0],["C",-1.09,-0.61,0.19,0],["C",-0.4,-0.41,-1.02,0],["C",0.98,-0.61,-1.09,0],["C",-2.59,-0.39,0.29,0],["C",-3.38,-1.26,-0.69,0],["C",-2.95,1.08,0.19,0],["O",-2.97,1.87,1.12,0],["O",-3.21,1.5,-1.06,0],["H",-3.37,2.46,-0.95,0]],"bonds":[[0,1,1],[1,2,1],[1,3,1],[3,4,1],[4,5,4],[5,6,4],[6,7,4],[7,8,4],[8,9,4],[7,10,1],[10,11,1],[10,12,1],[12,13,2],[12,14,1],[9,4,4],[14,15,1]]},"ibu_anyon":{"atoms":[["C",5.35,0.17,0.65,0],["C",3.92,-0.33,0.46,0],["C",3.88,-1.38,-0.65,0],["C",2.98,0.85,0.18,0],["C",1.52,0.49,0.19,0],["C",0.79,0.44,-1.0,0],["C",-0.57,0.11,-0.99,0],["C",-1.23,-0.18,0.21,0],["C",-0.49,-0.13,1.4,0],["C",0.87,0.2,1.39,0],["C",-2.7,-0.57,0.24,0],["C",-2.91,-1.95,-0.4,0],["C",-3.59,0.51,-0.41,0],["O",-4.01,1.4,0.38,0],["O",-3.83,0.37,-1.65,-1]],"bonds":[[0,1,1],[1,2,1],[1,3,1],[3,4,1],[4,5,4],[5,6,4],[6,7,4],[7,8,4],[8,9,4],[7,10,1],[10,11,1],[10,12,1],[12,13,2],[12,14,1],[9,4,4]]},"ator_a":{"atoms":[["C",0.69,3.87,-0.49,0],["C",0.08,3.08,-1.64,0],["C",-1.06,3.85,-2.31,0],["C",-0.34,1.68,-1.23,0],["C",-1.41,1.25,-0.44,0],["C",-2.4,2.12,0.23,0],["O",-2.06,3.11,0.86,0],["N",-3.7,1.69,0.05,0],["C",-4.88,2.25,0.56,0],["C",-4.93,3.42,1.33,0],["C",-6.16,3.91,1.8,0],["C",-7.34,3.23,1.51,0],["C",-7.3,2.07,0.75,0],["C",-6.08,1.58,0.28,0],["C",-1.38,-0.18,-0.41,0],["C",-2.26,-1.09,0.32,0],["C",-2.36,-0.99,1.71,0],["C",-3.23,-1.83,2.41,0],["C",-4.0,-2.77,1.72,0],["C",-3.9,-2.87,0.34,0],["C",-3.03,-2.03,-0.37,0],["C",-0.32,-0.61,-1.2,0],["C",0.12,-1.98,-1.47,0],["C",-0.06,-2.54,-2.74,0],["C",0.34,-3.86,-2.99,0],["C",0.91,-4.61,-1.96,0],["F",1.28,-5.87,-2.2,0],["C",1.08,-4.07,-0.69,0],["C",0.68,-2.76,-0.44,0],["N",0.33,0.53,-1.66,0],["C",1.52,0.52,-2.51,0],["C",2.82,0.92,-1.79,0],["C",3.3,-0.14,-0.8,0],["O",3.61,-1.32,-1.54,0],["C",4.56,0.33,-0.06,0],["C",4.98,-0.64,1.06,0],["O",5.26,-1.93,0.48,0],["C",6.21,-0.17,1.83,0],["C",5.89,0.94,2.79,0],["O",4.79,1.43,3.01,0],["O",6.98,1.39,3.42,0],["H",-3.81,0.84,-0.5,0],["H",3.9,-1.99,-0.88,0],["H",6.03,-1.82,-0.11,0],["H",6.65,2.09,4.02,0]],"bonds":[[0,1,1],[1,2,1],[1,3,1],[3,4,4],[4,5,1],[5,6,2],[5,7,1],[7,8,1],[8,9,4],[9,10,4],[10,11,4],[11,12,4],[12,13,4],[4,14,4],[14,15,1],[15,16,4],[16,17,4],[17,18,4],[18,19,4],[19,20,4],[14,21,4],[21,22,1],[22,23,4],[23,24,4],[24,25,4],[25,26,1],[25,27,4],[27,28,4],[21,29,4],[29,30,1],[30,31,1],[31,32,1],[32,33,1],[32,34,1],[34,35,1],[35,36,1],[35,37,1],[37,38,1],[38,39,2],[38,40,1],[29,3,4],[13,8,4],[20,15,4],[28,22,4],[7,41,1],[33,42,1],[36,43,1],[40,44,1]]},"ator_b":{"atoms":[["C",1.19,3.09,-2.82,0],["C",0.84,1.7,-3.34,0],["C",1.65,1.33,-4.59,0],["C",0.94,0.63,-2.27,0],["C",1.98,0.32,-1.39,0],["C",3.27,1.01,-1.29,0],["O",3.93,1.3,-2.28,0],["N",3.62,1.28,0.02,0],["C",4.79,1.9,0.5,0],["C",4.93,2.01,1.89,0],["C",6.06,2.61,2.45,0],["C",7.07,3.11,1.62,0],["C",6.94,3.0,0.24,0],["C",5.81,2.4,-0.32,0],["C",1.56,-0.82,-0.63,0],["C",2.33,-1.58,0.35,0],["C",1.92,-1.63,1.69,0],["C",2.67,-2.33,2.63,0],["C",3.85,-2.97,2.25,0],["C",4.27,-2.91,0.92,0],["C",3.51,-2.22,-0.03,0],["C",0.3,-1.2,-1.06,0],["C",-0.48,-2.38,-0.69,0],["C",-1.36,-2.34,0.4,0],["C",-2.1,-3.48,0.74,0],["C",-1.95,-4.64,0.01,0],["F",-2.65,-5.73,0.34,0],["C",-1.07,-4.7,-1.07,0],["C",-0.33,-3.57,-1.42,0],["N",-0.11,-0.26,-2.0,0],["C",-1.39,-0.29,-2.69,0],["C",-2.39,0.81,-2.31,0],["C",-3.05,0.61,-0.94,0],["O",-2.1,0.93,0.07,0],["C",-4.28,1.53,-0.78,0],["C",-5.1,1.21,0.48,0],["O",-4.23,1.31,1.62,0],["C",-6.26,2.19,0.63,0],["C",-7.3,1.66,1.58,0],["O",-8.5,1.62,1.39,0],["O",-6.78,1.24,2.76,0],["H",2.96,0.98,0.72,0],["H",-2.61,1.09,0.9,0],["H",-4.79,1.2,2.41,0],["H",-7.57,0.98,3.28,0]],"bonds":[[0,1,1],[1,2,1],[1,3,1],[3,4,4],[4,5,1],[5,6,2],[5,7,1],[7,8,1],[8,9,4],[9,10,4],[10,11,4],[11,12,4],[12,13,4],[4,14,4],[14,15,1],[15,16,4],[16,17,4],[17,18,4],[18,19,4],[19,20,4],[14,21,4],[21,22,1],[22,23,4],[23,24,4],[24,25,4],[25,26,1],[25,27,4],[27,28,4],[21,29,4],[29,30,1],[30,31,1],[31,32,1],[32,33,1],[32,34,1],[34,35,1],[35,36,1],[35,37,1],[37,38,1],[38,39,2],[38,40,1],[29,3,4],[13,8,4],[20,15,4],[28,22,4],[7,41,1],[33,42,1],[36,43,1],[40,44,1]]}};
-  var RENK = {C:"#4a5560", O:"#c0392b", N:"#2456a6", F:"#1f8a4c", H:"#8fa0ad", S:"#b58900"};
-  var YARICAP = {C:7, O:8, N:8, F:7.5, H:4.5, S:9.5};
 
   function kur(kutu){
     var tuval = kutu.querySelector("canvas");
@@ -1115,14 +1535,14 @@ footer.alt p{max-width:72ch}
         ctx.beginPath(); ctx.arc(pe[0], pe[1], (YARICAP[e] || 7) * d, 0, 6.2832); ctx.fill();
         if (e !== "C"){
           ctx.globalAlpha = 1;
-          ctx.fillStyle = "#fff";
+          ctx.fillStyle = karanlikMi() ? "#10171d" : "#fff";
           ctx.font = "600 " + Math.round(9 * d) + "px system-ui, sans-serif";
           ctx.textAlign = "center"; ctx.textBaseline = "middle";
           ctx.fillText(e, pe[0], pe[1] + 0.5);
         }
         if (at[4]){
           ctx.globalAlpha = 1;
-          ctx.fillStyle = at[4] < 0 ? "#c0392b" : "#2456a6";
+          ctx.fillStyle = at[4] < 0 ? PAL.artiEksi.eksi : PAL.artiEksi.arti;
           ctx.font = "700 12px system-ui, sans-serif";
           ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
           ctx.fillText(at[4] < 0 ? "−" : "+", pe[0] + (YARICAP[e] || 7) * d, pe[1] - (YARICAP[e] || 7) * d);
@@ -1154,6 +1574,7 @@ footer.alt p{max-width:72ch}
       });
     });
     window.addEventListener("resize", yenile);
+    CIZICILER.push(yenile);
     yenile();
   }
   Array.prototype.slice.call(document.querySelectorAll("[data-mol3d]:not([data-site3d])")).forEach(kur);
@@ -1205,7 +1626,7 @@ footer.alt p{max-width:72ch}
       if (ac.iz){
         ctx.lineWidth=1.6; ctx.lineJoin="round";
         y.izler.forEach(function(z,zi){
-          ctx.strokeStyle = zi===0 ? "rgba(15,111,114,.22)" : "rgba(154,84,35,.20)";
+          ctx.strokeStyle = zi===0 ? PAL.iz1 : PAL.iz2;
           ctx.beginPath();
           for (var i=0;i<z.length;i++){ var e=E(z[i]); if(i===0) ctx.moveTo(e[0],e[1]); else ctx.lineTo(e[0],e[1]); }
           ctx.stroke();
@@ -1227,7 +1648,7 @@ footer.alt p{max-width:72ch}
               ctx.beginPath(); ctx.moveTo(s[0][0],s[0][1]); ctx.lineTo(s[1][0],s[1][1]); ctx.stroke();
             });
           } else {
-            ctx.globalAlpha=d*0.72; ctx.strokeStyle="#7d8b98"; ctx.lineWidth=1.9*d; ctx.lineCap="round";
+            ctx.globalAlpha=d*0.72; ctx.strokeStyle=PAL.cep; ctx.lineWidth=1.9*d; ctx.lineCap="round";
             ctx.beginPath(); ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p2[0],p2[1]); ctx.stroke();
           }
         });
@@ -1244,9 +1665,9 @@ footer.alt p{max-width:72ch}
       ctx.globalAlpha=1;
       y.ile50.forEach(function(p,i){
         var e=E(p);
-        ctx.fillStyle="#2456a6";
+        ctx.fillStyle=PAL.azot;
         ctx.beginPath(); ctx.arc(e[0],e[1],5,0,6.2832); ctx.fill();
-        ctx.fillStyle="#2456a6"; ctx.font="600 10px system-ui, sans-serif";
+        ctx.fillStyle=PAL.azot; ctx.font="600 10px system-ui, sans-serif";
         ctx.textAlign="center"; ctx.textBaseline="bottom";
         ctx.fillText(i===0?"Ile50 N":"Ile50′ N", e[0], e[1]-7);
       });
@@ -1255,7 +1676,7 @@ footer.alt p{max-width:72ch}
         y.sular.forEach(function(w){
           if (w.kapak) return;
           var e=E(w.p), d=dp(e[2]);
-          ctx.globalAlpha=0.55*d; ctx.fillStyle="#3399ff";
+          ctx.globalAlpha=0.55*d; ctx.fillStyle=PAL.su;
           ctx.beginPath(); ctx.arc(e[0],e[1],3.4*d,0,6.2832); ctx.fill();
         });
       }
@@ -1264,15 +1685,15 @@ footer.alt p{max-width:72ch}
       var nk=nokta(y);
       if (nk){
         var e=E(nk.p);
-        ctx.setLineDash([4,4]); ctx.lineWidth=1.6; ctx.strokeStyle="#9a5423";
+        ctx.setLineDash([4,4]); ctx.lineWidth=1.6; ctx.strokeStyle=PAL.vurgu;
         y.ile50.forEach(function(p){ var q=E(p);
           ctx.beginPath(); ctx.moveTo(e[0],e[1]); ctx.lineTo(q[0],q[1]); ctx.stroke(); });
         ctx.setLineDash([]);
-        ctx.fillStyle = y.kapak ? "#3399ff" : "#c0392b";
+        ctx.fillStyle = y.kapak ? PAL.su : RENK.O;
         ctx.beginPath(); ctx.arc(e[0],e[1],7,0,6.2832); ctx.fill();
-        ctx.strokeStyle="#9a5423"; ctx.lineWidth=2;
+        ctx.strokeStyle=PAL.vurgu; ctx.lineWidth=2;
         ctx.beginPath(); ctx.arc(e[0],e[1],11,0,6.2832); ctx.stroke();
-        ctx.fillStyle="#15202b"; ctx.font="600 11px system-ui, sans-serif";
+        ctx.fillStyle=PAL.etiket; ctx.font="600 11px system-ui, sans-serif";
         ctx.textAlign="left"; ctx.textBaseline="middle";
         ctx.fillText(y.kapak ? "kapak suyu" : "üre O1", e[0]+15, e[1]);
       }
@@ -1281,7 +1702,7 @@ footer.alt p{max-width:72ch}
         var oteki=BOLGE[ad==="1HXB"?"1HVR":"1HXB"], on=nokta(oteki);
         if (on){
           var g=E(on.p);
-          ctx.setLineDash([2,3]); ctx.lineWidth=1.5; ctx.strokeStyle="#5b6a77";
+          ctx.setLineDash([2,3]); ctx.lineWidth=1.5; ctx.strokeStyle=PAL.cep;
           ctx.beginPath(); ctx.arc(g[0],g[1],8,0,6.2832); ctx.stroke(); ctx.setLineDash([]);
         }
       }
@@ -1321,6 +1742,7 @@ footer.alt p{max-width:72ch}
       d.setAttribute("aria-pressed", String(ac[k])); ciz();
     }); });
     window.addEventListener("resize", yenile);
+    CIZICILER.push(yenile);
     yenile();
   }
   Array.prototype.slice.call(document.querySelectorAll("[data-site3d]")).forEach(kurBolge);
