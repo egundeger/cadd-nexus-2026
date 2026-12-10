@@ -16,7 +16,7 @@ Atölye **NEXUS Sempozyumu-II** kapsamında hazırlanmıştır
 |---|---|
 | `index.html` | Atölyenin yürütme sayfası. Tek dosyadır, kurulum gerektirmez. Bölüm süreleri, hoca notları, ileri notlar, sınıf etkinlikleri, 3B görselleştirmeler ve APA kaynakça içerir. |
 | `cadd_atolye_defteri.ipynb` | Colab defteri (43 hücre): protonasyon durumu, "beşler kuralı" tanımları, konformasyonel örnekleme, kristal suyu ve AutoDock Vina ile baştan sona çalıştırılabilir bir yerleştirme (docking) bölümü. |
-| `cadd_atolye_sunum.pptx` | 38 slaytlık görselli sunum. Yürütme sayfasının yerine geçmez, onu projeksiyon için destekler. [İndir](https://github.com/egundeger/cadd-nexus-2026/raw/main/cadd_atolye_sunum.pptx) |
+| `cadd_atolye_sunum.pptx` | 41 slaytlık görselli sunum. Yürütme sayfasının yerine geçmez, onu projeksiyon için destekler. [İndir](https://github.com/egundeger/cadd-nexus-2026/raw/main/cadd_atolye_sunum.pptx) |
 
 Atölyenin ana fikri: *CADD molekül bulma işi değil, neyi denemeyeceğimize erkenden
 karar verme işidir.* Docking skoru bağlanma afinitesi olarak okunmaz.
@@ -43,8 +43,6 @@ tarayıcıda çizilir, bu yüzden internet bağlantısı gerekir.
 
 ## Yazılım ve sürümler
 
-| Yazılım | Sürüm | Kullanım |
-|---|---|---|
 Defterin tamamı 10 Aralık 2026'da ücretsiz Colab'da hatasız çalıştırıldı. O
 çalıştırmadaki sürümler:
 
