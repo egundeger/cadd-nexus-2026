@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bir Molekülün Yolculuğu · CADD atölyesi</title>
 <meta name="author" content="Ersin Gündeğer">
-<meta name="claude:search" content="Eczacılık öğrencileri için 60 dakikalık bilgisayar destekli ilaç tasarımı atölyesinin yürütme sayfası. Sekiz bölümlük çekirdek akış (56 dk + soru payı), bölüm bütçelerini gösteren bir atölye saati, kesme yolu, tıklamalı sınıf etkinlikleri, bir Colab uygulaması ve kapanış ayrımları tablosu. Hoca notları ve ileri düzey notlar açılıp kapanabilir. Hedef seçimi, druggability, hit bulma ve hit-lead optimizasyonu, ligand ve yapı hazırlığı, ADME, formülasyon ve peptit/ASO/biyoteknolojik modaliteler. APA kaynakçası içerir.">
+<meta name="claude:search" content="Eczacılık öğrencileri için 60 dakikalık bilgisayar destekli ilaç tasarımı atölyesinin yürütme sayfası. Dokuz bölümlük çekirdek akış (56 dk + soru payı), bölüm bütçelerini gösteren bir atölye saati, kesme yolu, tıklamalı sınıf etkinlikleri, bir Colab uygulaması ve kapanış ayrımları tablosu. Hoca notları ve ileri düzey notlar açılıp kapanabilir. Hedef seçimi, druggability, hit bulma ve hit-lead optimizasyonu, ligand ve yapı hazırlığı, ADME, formülasyon ve peptit/ASO/biyoteknolojik modaliteler. APA kaynakçası içerir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -154,6 +154,35 @@ button{font-family:inherit; font-size:.84rem; cursor:pointer}
 .giris .ust{font-size:.74rem; text-transform:uppercase; letter-spacing:.12em; color:var(--bakir); font-weight:700; margin-bottom:10px}
 .giris .alt{color:var(--metin-sessiz); font-size:1.03rem; max-width:60ch}
 
+/* --- giris/sozluk/sema ek stilleri --- */
+.sozluk{margin:16px 0; border:1px solid var(--cizgi); border-radius:11px; background:var(--yuzey); box-shadow:var(--golge)}
+.sozluk>summary{cursor:pointer; padding:12px 14px; font-weight:600; font-size:.92rem; list-style:none}
+.sozluk>summary::-webkit-details-marker{display:none}
+.sozluk>summary::before{content:"▸ "; color:var(--vurgu)}
+.sozluk[open]>summary::before{content:"▾ "}
+.sozluk .ic{padding:0 14px 14px}
+.sozluk dl{display:grid; grid-template-columns:minmax(0,auto) minmax(0,1fr); gap:5px 14px; margin:0; font-size:.88rem}
+.sozluk dt{font-weight:600; color:var(--vurgu)}
+.sozluk dd{margin:0; color:var(--metin-sessiz)}
+@media(max-width:640px){ .sozluk dl{grid-template-columns:minmax(0,1fr); gap:1px 0} .sozluk dd{margin:0 0 7px} }
+.ogrenci{border-left:4px solid var(--bakir); background:linear-gradient(0deg,var(--yuzey),var(--yuzey));
+  border-radius:11px; padding:14px 16px; margin:16px 0; box-shadow:var(--golge); border-top:1px solid var(--cizgi);
+  border-right:1px solid var(--cizgi); border-bottom:1px solid var(--cizgi)}
+.ogrenci .b{display:block; font-weight:700; color:var(--bakir); margin-bottom:6px; font-size:.84rem;
+  letter-spacing:.04em; text-transform:uppercase}
+.bar-ad{font:600 15px var(--govde); fill:var(--metin)}
+.bar-alt{font:13px var(--govde); fill:var(--metin-sessiz)}
+.bar-sayi{font:600 15px var(--govde); fill:var(--metin)}
+.bar-k{fill:var(--vurgu); opacity:.75}
+.bar-k2{fill:var(--bakir); opacity:.75}
+.bar-aralik{fill:var(--metin-sessiz); opacity:.18}
+.bar-eksen{stroke:var(--cizgi); stroke-width:1}
+.organ{fill:var(--yuzey); stroke:var(--cizgi); stroke-width:1.5}
+.organ-ad{font:600 14px var(--govde); fill:var(--metin)}
+.organ-alt{font:12px var(--govde); fill:var(--metin-sessiz)}
+.organ-ok{stroke:var(--vurgu); stroke-width:2.5; fill:none}
+.organ-kayip{stroke:var(--kritik); stroke-width:2; fill:none; stroke-dasharray:5 4}
+.organ-kayip-y{font:600 12px var(--govde); fill:var(--kritik)}
 .kutular{display:grid; grid-template-columns:repeat(auto-fit,minmax(168px,1fr)); gap:10px; margin:22px 0 6px}
 .kutu{background:var(--yuzey); border:1px solid var(--cizgi); border-radius:10px; padding:12px 13px; box-shadow:var(--golge)}
 .kutu .k{font-size:.72rem; text-transform:uppercase; letter-spacing:.08em; color:var(--metin-sessiz)}
@@ -178,9 +207,9 @@ section.bol{
 ul,ol{padding-left:1.25em}
 li{margin:.3em 0}
 .sade{list-style:none; padding:0}
-.sade li{display:flex; gap:9px; align-items:flex-start; min-width:0}
-.sade li, .sade li *{min-width:0; overflow-wrap:anywhere}
-.sade li::before{content:"—"; color:var(--vurgu); flex:none}
+.sade li{display:block; position:relative; padding-left:20px; min-width:0; overflow-wrap:break-word}
+.sade li *{min-width:0; overflow-wrap:break-word}
+.sade li::before{content:"—"; color:var(--vurgu); position:absolute; left:0; top:0}
 
 /* kartlar */
 .izgara{display:grid; gap:12px; margin:16px 0}
@@ -202,7 +231,8 @@ li{margin:.3em 0}
 .sema{width:100%; height:auto; display:block}
 .sema-not{font-size:.78rem; color:var(--metin-sessiz); margin:8px 2px 0}
 .sema-kaydir{display:none; font-size:.76rem; color:var(--metin-sessiz); margin:6px 2px 0}
-@media (max-width:820px){ .sema{min-width:760px} .sema-kaydir{display:block} }
+@media (max-width:820px){ .sema{min-width:620px} .sema-kaydir{display:block;
+  background:var(--vurgu-soluk); color:var(--vurgu); font-weight:600; border-radius:8px; padding:7px 10px} }
 @media print{ .sema-sar{box-shadow:none; break-inside:avoid} }
 .bar-ayrac{width:1px; align-self:stretch; background:var(--cizgi); margin:0 3px}
 
@@ -400,7 +430,7 @@ footer.alt p{max-width:72ch}
       <button class="btn ana" id="baslat">Başlat</button>
       <button class="btn" id="sifirla">Sıfırla</button>
       <button class="btn" id="dnot" aria-pressed="true">Hoca notları</button>
-      <button class="btn" id="dderin" aria-pressed="true">İleri notlar</button>
+      <button class="btn" id="dderin" aria-pressed="false">İleri notlar</button>
       <span class="bar-ayrac"></span>
       <button class="btn" id="mod" title="Sunum modu: hoca notları ve süre planı gizlenir, yazı büyür">Sunum modu</button>
       <button class="btn" id="sunumPencere" title="İkinci bir pencerede sunum modunu açar — onu projektöre verin">Sunum penceresi</button>
@@ -432,33 +462,143 @@ footer.alt p{max-width:72ch}
       </div>
       <div class="ust">Eczacılık · karma düzey · 60 dakika</div>
       <h1>Rafta duran kutudan geriye doğru</h1>
-      <p class="alt">Bu atölyenin iddiası tek bir cümle: <b>bilgisayar destekli ilaç tasarımı, molekül bulma işi değil; neyi denemeyeceğimize erkenden karar verme işidir.</b> Bir saatte sekiz duraklık bir akış: genel akış ve karar kapıları, hedef seçimi, ilaçlanabilirlik, hit bulma ve hit optimizasyonu, ligand ve yapı hazırlığı, molekülün vücuttaki yolculuğu, eczacının bu masada ne sorduğu, ve kapanış. Peptitler, antisens oligonükleotidler ve biyoteknolojik ürünler — kuralların değiştiği yer — saatin dışında, yedek bölüm olarak duruyor.</p>
+      <p class="alt">Bu atölyenin iddiası tek bir cümle: <b>bilgisayar destekli ilaç tasarımı, molekül bulma işi değil; neyi denemeyeceğimize erkenden karar verme işidir.</b> Bir saatte dokuz duraklık bir akış: neden bu işi yaptığımız, genel akış ve karar kapıları, hedef seçimi, ilaçlanabilirlik, hit bulma ve hit optimizasyonu, ligand ve yapı hazırlığı, molekülün vücuttaki yolculuğu, eczacının bu masada ne sorduğu, ve kapanış. Peptitler, antisens oligonükleotidler ve biyoteknolojik ürünler — kuralların değiştiği yer — saatin dışında, yedek bölüm olarak duruyor.</p>
     </div>
 
     <div class="kutular">
-      <div class="kutu"><div class="k">Hedeften ruhsata</div><div class="v tn">10–15 yıl</div><div class="n">Keşif aşaması bunun ilk 3–6 yılı</div></div>
-      <div class="kutu"><div class="k">Faz I'e giren adaylardan ruhsat alan</div><div class="v tn">%10 mertebesi</div><div class="n">Terapötik alana göre çok değişir: onkolojide %3,4 (Wong ve ark., 2019)</div></div>
+      <div class="kutu"><div class="k">Bir ilacın maliyeti</div><div class="v tn">0,99 – 2,56 milyar $</div><div class="n">Aynı soru, farklı yöntem: Wouters ve ark. (2020) medyan 985 M$; DiMasi ve ark. (2016) 2.558 M$</div></div>
+      <div class="kutu"><div class="k">Onkolojide Faz I'den ruhsata</div><div class="v tn">%3,4</div><div class="n">21.143 bileşiğin klinik verisinden (Wong ve ark., 2019). Alanlara göre çok değişir.</div></div>
       <div class="kutu"><div class="k">Bilgisayarın asıl katkısı</div><div class="v">Eleme</div><div class="n">Sentezlenmeyen molekül, en ucuz moleküldür</div></div>
       <div class="kutu"><div class="k">Bugünün tek cümlesi</div><div class="v">Skor ≠ afinite</div><div class="n">Sıralama aracı, ölçüm değil</div></div>
     </div>
 
-    <div class="not hoca"><span class="b">Hoca notu · açılış, 3 dk</span>
+    <div class="not hoca"><span class="b">Hoca notu · açılış, 2 dk</span>
       Tahtaya bir kutu ilaç çizin (parasetamol olsun). Tek soru: <i>“Bu kutunun içindeki molekülün, hiç kimse laboratuvarda ona dokunmadan önce bilgisayarda alınmış kaç kararı var sizce?”</i> Cevapları toplamayın, 30 saniye konuşsunlar. Sonra şunu söyleyin: bugün o kararların haritasını çıkaracağız. <b>Karma gruba uyarlama:</b> hiç modelleme görmemiş olanlar “akış + yolculuk + eczacı bakışı” bölümlerinden tam pay alır; görmüş olanlar için her bölümde mavi <i>İleri not</i> kutuları var — onlara soru sordurtmak için kullanın, slayt gibi okumayın.
     </div>
+
+
+    <details class="sozluk" id="sozluk">
+      <summary>Terimler ve sayılar — takıldığınız an buraya dönün (90 saniye)</summary>
+      <div class="ic">
+        <p class="mini" style="margin-top:0">Bugün geçecek terimlerin tamamı burada değil; <b>size en çok lazım olacak</b> olanlar burada. Bir terim geçtiğinde anlamadıysanız dersi durdurmanıza gerek yok, buraya bakın.</p>
+        <dl>
+          <dt>SMILES</dt><dd>Bir molekülü düz metin olarak yazma biçimi. İbuprofen: <span class="kod">CC(C)Cc1ccc(cc1)C(C)C(=O)O</span>. Bilgisayara molekül böyle verilir.</dd>
+          <dt>Yerleştirme (docking)</dt><dd>Bir molekülü proteinin cebine bilgisayarda oturtup “nasıl durur” sorusunu yanıtlama denemesi.</dd>
+          <dt>Skor</dt><dd>Yerleştirmenin ürettiği puan (kcal/mol birimli). <b>Bir ölçüm değil</b>, moleküller arasında sıralama yapma aracıdır. Bugünün tek yasaklı cümlesi: “skor −9,4, demek ki nanomolar bağlanıyor.”</dd>
+          <dt>Poz / konformasyon</dt><dd>Molekülün uzaydaki bir duruşu. Aynı molekülün yüzlerce farklı duruşu olabilir.</dd>
+          <dt>Konformer</dt><dd>Sadece bağ dönmeleriyle elde edilen farklı duruşlar. Bağlar kopmaz, atomlar yer değiştirmez.</dd>
+          <dt>Tautomer</dt><dd>Bir hidrojenin molekül içinde yer değiştirmesiyle oluşan, farklı bir molekül sayılan biçim. Konformerden farklıdır: burada bağlar değişir.</dd>
+          <dt>Stereoizomer</dt><dd>Aynı bağlantı, farklı üç boyutlu yerleşim (R/S, E/Z). Vücut çoğu zaman yalnızca birini tanır.</dd>
+          <dt>RMSD</dt><dd>İki yapının üst üste ne kadar oturduğunun tek sayıyla ölçüsü, Ångström cinsinden. <b>Küçük = benzer.</b> Yerleştirmede 2 Å altını “doğru poz” saymak bir <i>uzlaşımdır</i>, fizik yasası değil.</dd>
+          <dt>Å (Ångström)</dt><dd>0,1 nanometre. Bir C–C bağı ≈ 1,5 Å. Hidrojen bağı ≈ 2,8–3,2 Å. Yani 2 Å, iki molekül boyu değil, bir bağ boyu kadar kayma demektir.</dd>
+          <dt>Güç ölçeği</dt><dd><b>mM &gt; µM &gt; nM &gt; pM</b>: sayı küçüldükçe madde <i>güçlenir</i>, çünkü daha az derişimde aynı etkiyi yapar. 1 nM, 1 µM'den bin kat güçlüdür.</dd>
+          <dt>IC<sub>50</sub> / K<sub>i</sub></dt><dd>Etkinin yarıya inmesi için gereken derişim / bağlanma sabiti. İkisi de derişim birimindedir, ikisi de <i>ölçülür</i>.</dd>
+          <dt>pIC<sub>50</sub></dt><dd>−log<sub>10</sub>(IC<sub>50</sub>, molar). IC<sub>50</sub> = 1 nM ise pIC<sub>50</sub> = 9. Burada <b>büyük = güçlü</b>; ters çevrildiğine dikkat.</dd>
+          <dt>logP / cLogP</dt><dd>Molekülün yağ–su arasındaki dağılımının logaritması. Yüksek = yağsever. “c” hesaplanmış demektir; ölçülen logP'den farklı çıkabilir.</dd>
+          <dt>logD<sub>7,4</sub></dt><dd>Aynı şey, ama kan pH'ında ve iyonize biçimler de hesaba katılarak. Vücut için logP'den daha anlamlıdır.</dd>
+          <dt>pK<sub>a</sub></dt><dd>Molekülün yarısının iyonize olduğu pH. İbuprofenin pK<sub>a</sub>'sı ≈ 4,4 olduğu için midede (pH 1–3) nötr, bağırsakta (pH ~6,5) yüklüdür.</dd>
+          <dt>TPSA</dt><dd>Topolojik polar yüzey alanı (Å²). Kabaca: molekülün “ıslak” yüzeyi. Büyüdükçe hücre zarından geçmek zorlaşır; beyne girmesi istenmeyen ilaçlarda bilerek yüksek tutulur.</dd>
+          <dt>Ağır atom (HAC)</dt><dd>Hidrojen dışındaki her atom. Molekülün “büyüklüğünü” saymanın en kaba ama en kullanışlı yolu.</dd>
+          <dt>ΔG, kcal/mol</dt><dd>Bağlanmanın serbest enerjisi. <b>Daha negatif = daha güçlü bağlanma.</b> Yani −9,4, −8,9'dan “daha iyi” sayılır — ama bu farkın anlamlı olup olmadığı ayrı bir sorudur.</dd>
+          <dt>LE (ligand verimliliği)</dt><dd>Atom başına ne kadar bağlanma gücü aldığımız. Küçük ve güçlü molekül, büyük ve güçlü molekülden değerlidir — çünkü büyütecek yeriniz kalır.</dd>
+          <dt>AUROC</dt><dd>Bir modelin “doğruyu yanlıştan ayırma” başarısı. <b>0,5 = yazı tura</b>, 1,0 = kusursuz. 0,41 demek, modelin yazı turadan kötü olması demektir.</dd>
+          <dt>PDB</dt><dd>Protein Veri Bankası. Deneysel olarak çözülmüş protein yapılarının ücretsiz arşivi. Her yapının 4 karakterlik bir kodu vardır (1HXB gibi).</dd>
+          <dt>Colab</dt><dd>Google'ın tarayıcıdan çalışan ücretsiz Python ortamı. <b>Kurulum gerektirmez</b>, Google hesabıyla açılır. Bugün kod yazmayacaksınız; hazır hücreleri çalıştırıp çıktıya bakacağız.</dd>
+        </dl>
+      </div>
+    </details>
+
+    <!-- ============ 0 ============ -->
+    <section class="bol" id="b0">
+      <div class="bol-bas">
+        <span class="rozet">Bölüm 0</span>
+        <h2>Neden bu iş? Para, zaman, atık ve kararlar</h2>
+        <span class="butce tn">5 dk · 02–07</span>
+      </div>
+      <p class="ozet">İlaç geliştirmenin pahalı olduğunu herkes söyler, <b>ne kadar pahalı olduğunu kimse aynı sayıyla söylemez</b>. Bu bölüm o sayıları değil, sayıların neden farklı olduğunu öğretmek için var — çünkü bugünün asıl konusu zaten bu: bir sayının nereden geldiğini yazamıyorsanız, o sayı sizin değildir.</p>
+
+      <div class="ogrenci"><span class="b">Bu 60 dakika size ne kazandıracak?</span>
+        Çoğunuz ilaç firmasında molekül tasarlamayacaksınız. Ama hepiniz, başkasının bu masada verdiği kararların sonucunu hastaya anlatacaksınız. <b>Greyfurt uyarısı</b>, <b>böbrek yetmezliğinde doz ayarı</b>, <b>“bu jenerik eşdeğer mi”</b>, <b>“neden bu ilaç aç karnına”</b>, <b>“neden bu iğne, hap olmuyor”</b> — bunların her biri 10–15 yıl önce burada, bir hesaplama ekranının başında konuşulmuş bir karardır. Bugün o kararların dilini öğreniyorsunuz. Ayrıca somut bir şey de öğreneceksiniz: bir tahminin ne zaman güvenilir, ne zaman süslü bir tahmin olduğunu ayırt etmek — bu, meslek hayatınız boyunca her alanda işinize yarar.
+      </div>
+
+      <div class="sema-sar">
+        <svg class="sema" viewBox="0 0 1180 300" role="img" aria-label="Bir ilacı piyasaya getirmenin maliyeti: farklı çalışmalar farklı sayılar veriyor">
+          <text class="bar-ad" x="20" y="28">Bir yeni ilacı piyasaya getirmenin maliyeti — aynı soru, üç cevap</text>
+          <text class="bar-alt" x="20" y="50">Milyon ABD doları. Dikkat: farklı yıllar, farklı dolar, farklı yöntem. Doğrudan kıyaslanamazlar.</text>
+
+          <rect class="bar-aralik" x="288" y="76" width="772" height="36" rx="6"/>
+          <text class="bar-alt" x="272" y="99" text-anchor="end">Bildirilen aralık</text>
+          <text class="bar-alt" x="300" y="99">314</text>
+          <text class="bar-alt" x="1048" y="99" text-anchor="end">2.800</text>
+
+          <rect class="bar-k" x="190" y="126" width="306" height="30" rx="5"/>
+          <text class="bar-alt" x="176" y="147" text-anchor="end">Wouters 2020 · medyan</text>
+          <text class="bar-sayi" x="506" y="147">985</text>
+
+          <rect class="bar-k" x="190" y="166" width="415" height="30" rx="5"/>
+          <text class="bar-alt" x="176" y="187" text-anchor="end">Wouters 2020 · ortalama</text>
+          <text class="bar-sayi" x="615" y="187">1.336</text>
+
+          <rect class="bar-k2" x="190" y="206" width="795" height="30" rx="5"/>
+          <text class="bar-alt" x="176" y="227" text-anchor="end">DiMasi 2016 · kapitalize</text>
+          <text class="bar-sayi" x="995" y="227">2.558</text>
+
+          <line class="bar-eksen" x1="190" y1="248" x2="1060" y2="248"/>
+          <text class="bar-alt" x="190" y="268">0</text>
+          <text class="bar-alt" x="1060" y="268" text-anchor="end">2.800 milyon $</text>
+          <text class="bar-alt" x="20" y="292">Ders: en alttaki çubuk en üstteki aralığın ucunda. “İlaç 2,5 milyar dolara mal oluyor” cümlesi bir ölçüm değil, bir yöntem tercihidir.</text>
+        </svg>
+        <p class="sema-kaydir">↔ Şemayı yatay kaydırarak görebilirsiniz.</p>
+      </div>
+
+      <div class="izgara i2">
+        <div class="kart serit-ust">
+          <h3>Üç sayı, üç farklı güven düzeyi</h3>
+          <ul class="sade">
+            <li><b>Maliyet.</b> DiMasi ve ark. (2016) 10 firmadan 106 ilaç için kapitalize maliyeti 2.558 milyon $ (2013 doları) buldu. Wouters ve ark. (2020) yalnızca <i>kamuya açık</i> verilerle 63 ürüne baktı ve medyanı 985,3 milyon $, ortalamayı 1.335,9 milyon $ (2018 doları) buldu. Aynı makale, literatürdeki tahminlerin 314 ile 2.800 milyon $ arasında değiştiğini yazıyor. <b>Fark yöntemden geliyor:</b> hangi ilaçlar, kimin verisi, başarısızlıkların maliyeti nasıl dağıtıldı, sermaye maliyeti kaç alındı.</li>
+            <li><b>Başarı oranı.</b> Wong ve ark. (2019) 2000–2015 arası 21.143 bileşiğin klinik verisini taradı. Onkolojide Faz I'den ruhsata ulaşma oranı <b>%3,4</b> — daha önce yaygın olarak aktarılan %5,1'in belirgin altında. Aynı çalışma, hasta seçiminde biyobelirteç kullanan çalışmaların başarı olasılığının daha yüksek olduğunu gösterdi.</li>
+            <li><b>Süre.</b> “Hedeften ruhsata 10–15 yıl” cümlesi literatürde çok tekrarlanır ama tek bir birincil kaynağa dayanmaz; terapötik alana, düzenleyici yola (hızlandırılmış onay, yetim ilaç) ve şirkete göre değişir. <b>Bu sayfada bu yüzden kaynaklı bir süre vermiyoruz</b> — verseydik kendi kuralımızı çiğnemiş olurduk.</li>
+          </ul>
+          <span class="kapi"><b>Kapı:</b> Bir sayıyı sunumunuza koymadan önce üç şeyi yazabiliyor musunuz: kim ölçtü, neyi ölçtü, neyi ölçmedi?</span>
+        </div>
+
+        <div class="kart serit-bakir">
+          <h3>Modelleme tam olarak nerede yardım eder?</h3>
+          <p class="mini">Abartmadan, tek tek:</p>
+          <ul class="sade">
+            <li><b>Eleme.</b> En büyük katkı burada. Sentezlenmeyen molekül hiç para harcamaz, hiç atık üretmez, hiç zaman almaz. Bir tasarım fikrini ekranda öldürmek, laboratuvarda öldürmekten binlerce kat ucuzdur.</li>
+            <li><b>Sıralama.</b> Hangi 50 molekülü önce sentezleyelim? Yerleştirme skoru burada işe yarar — sıralama aracı olarak.</li>
+            <li><b>Hipotez üretme.</b> “Bu grup neden gücü artırdı?” sorusuna yapısal bir açıklama verir; o açıklama bir sonraki molekülü tasarlatır.</li>
+            <li><b>Erişilemeyeni görmek.</b> Kriptik cepler, kapak hareketleri, kristal suyu gibi deneyle görülmesi zor ayrıntılar.</li>
+          </ul>
+          <p class="mini" style="margin-top:10px"><b>Nerede yardım etmez:</b> afinite tahmini (hâlâ güvenilmez), hangi programın klinikte başarılı olacağını önceden söylemek, eğitildiği kimyasal uzayın dışındaki bir iskelet için ADMET öngörmek, ve “bu molekül işe yarar” demek. Bugünün her durağında bu ayrım tekrar edecek.</p>
+        </div>
+      </div>
+
+      <div class="kart" style="margin-top:4px">
+        <h3>Yeşil kimya tarafı: yapılmayan deney</h3>
+        <p class="mini">Yeşil kimyanın on iki ilkesinin birincisi atığı sonradan temizlemek değil, <b>baştan oluşturmamaktır</b>. Hesaplamalı eleme bu ilkenin en doğrudan uygulamalarından biridir: bir molekül sentezlenmediğinde o sentezin çözücüsü, kolon silikası, enerjisi ve atığı hiç var olmaz. Ar-Ge bütçesi açısından da aynı mantık geçerli — keşif aşamasında harcanan her birim, klinikte boşa gitme ihtimali en yüksek olan birimdir.</p>
+        <p class="mini"><b>Dürüst sınır:</b> “CADD şu kadar ton çözücü tasarruf ettirdi” diye tek bir güvenilir toplam sayı yok; bu etki proje bazında ve dolaylı ölçülür. Mantık sağlam, muhasebesi zor. Bunu da böyle söylemek, abartılı bir yüzde uydurmaktan iyidir.</p>
+      </div>
+
+      <div class="not hoca"><span class="b">Hoca notu · bu bölümün amacı</span>
+        Bu bölüm bir “ilaç endüstrisi tanıtımı” değil; atölyenin yöntem dersinin ilk uygulaması. Grafikteki üç çubuğu gösterip tek soru sorun: <b>“Hangisi doğru?”</b> Beklenen cevap “bilmiyoruz” değil, <b>“üçü de kendi varsayımları içinde doğru”</b>. Oradan geçin: bugün öğreneceğimiz şey, bir sayının yanına varsayımlarını yazma alışkanlığı. Süre sıkışırsa yeşil kimya kartını okumayın, grafiği 60 saniyede geçin.
+      </div>
+    </section>
 
     <!-- ============ 1 ============ -->
     <section class="bol" id="b1">
       <div class="bol-bas">
         <span class="rozet">Bölüm 1</span>
         <h2>Genel akış: altı aşama, altı karar kapısı</h2>
-        <span class="butce tn">6 dk · 03–09</span>
+        <span class="butce tn">5 dk · 07–12</span>
       </div>
       <div class="not hoca" id="kesme"><span class="b">Süre planı ve kesme yolu</span>
         Çekirdek akış <b>56 dakika</b>; 4 dakika soru payı bırakıldı. 2026 Aralık güncellemesinde duraklara yeni içerik eklendiği için iki bütçe kısıldı: <b>Bölüm 1 (Genel akış) 7 → 6 dk</b> — altı aşama tek tek okunmak yerine şema üzerinden anlatılacak; <b>Bölüm 7 (Eczacı bakışı) 6 → 5 dk</b> — biyoeşdeğerlik örnekleri ikiye indirilecek. Yeni maddelerin hiçbiri yeni durak açmıyor, mevcut duraklara birer-ikişer cümle ekliyor. Grup yavaş ilerliyorsa kesme sırası şudur:
         <b>(1)</b> Bölüm 5'teki Colab defterini çalıştırmak yerine yalnızca B ve C hücrelerinin çıktısını gösterin (4 dk kazanç),
         <b>(2)</b> Sınıf etkinliği 2'de beş örnek yerine metformin + vankomisin + insülin'i yapın (2 dk),
         <b>(3)</b> Bölüm 1'deki altı aşamayı tek tek okumak yerine şemayı gösterip 1. ve 5. aşamada durun (3 dk).
-        Grup güçlüyse tersi: Bölüm 4 (Hit → lead) yerine saat dışındaki <b>Ek bölüm</b>'ü (peptit · ASO · biyotek) koyabilirsiniz; ikisi de 7–10 dakikalık bloklardır.
+        Grup güçlüyse tersi: saat dışındaki <b>Ek bölüm</b>'ü (peptit · ASO · biyotek, 10 dk) koyabilirsiniz; bunun için Bölüm 4 (Hit → lead, 7 dk) ile birlikte Bölüm 0'dan 3 dakika daha kısmanız gerekir, yoksa saat taşar.
       </div>
 
       <p class="ozet">İlaç tasarımı doğrusal bir boru hattı değil, her birinde “devam mı, dur mu” diye sorulan bir karar zinciridir. Kapı geçilmeden sonraki aşamaya geçilmez; geri dönmek yöntemin parçasıdır.</p>
@@ -684,7 +824,7 @@ footer.alt p{max-width:72ch}
       <div class="bol-bas">
         <span class="rozet">Bölüm 2</span>
         <h2>Hedef seçimi: moleküle başlamadan önceki en pahalı karar</h2>
-        <span class="butce tn">7 dk · 09–16</span>
+        <span class="butce tn">6 dk · 12–18</span>
       </div>
       <p class="ozet">Klinik geliştirmedeki kayıpların büyük kısmı etkisizlikten gelir ve etkisizlik çoğu zaman molekülün değil, <b>hedefin</b> yanlış seçilmiş olmasıdır. Bu yüzden hedef seçimi bir literatür taraması değil, bir kanıt derecelendirme işidir.</p>
 
@@ -730,7 +870,7 @@ footer.alt p{max-width:72ch}
       <div class="bol-bas">
         <span class="rozet">Bölüm 3</span>
         <h2>İlaçlanabilirlik: iki ayrı soru, sık sık karıştırılır</h2>
-        <span class="butce tn">7 dk · 16–23</span>
+        <span class="butce tn">6 dk · 18–24</span>
       </div>
       <p class="ozet">“Druggability” kelimesi iki farklı şeyi anlatır: <b>hedef</b> bağlanabilir mi, ve <b>molekül</b> ilaç gibi davranabilir mi. Bir projede iş genellikle bu ikisinin karıştırılması yüzünden yürümez.</p>
 
@@ -754,9 +894,9 @@ footer.alt p{max-width:72ch}
             <table>
               <thead><tr><th>Süzgeç</th><th>Eşik</th><th>Ne söyler</th></tr></thead>
               <tbody>
-                <tr><td><b>Lipinski (Ro5)</b></td><td class="tn">MA ≤ 500 · logP ≤ 5 · H-bağı vericisi ≤ 5 · alıcısı ≤ 10</td><td>Oral emilimin <i>olasılığı</i>. Bir yasa değil, onaylı oral ilaçların dağılımının tarifi.</td></tr>
+                <tr><td><b>Lipinski (Ro5)</b><br><span class="tn">Lipinski ve ark., 2001</span></td><td class="tn">MA ≤ 500 · logP ≤ 5 · H-bağı vericisi ≤ 5 · alıcısı ≤ 10</td><td>Oral emilimin <i>olasılığı</i>. Bir yasa değil, onaylı oral ilaçların dağılımının tarifi.</td></tr>
                 <tr><td><b>Veber</b></td><td class="tn">Dönebilen bağ ≤ 10 · TPSA ≤ 140 Å²</td><td>Esneklik ve polar yüzey; biyoyararlanımı Ro5'ten bazen daha iyi ayırır.</td></tr>
-                <tr><td><b>Ligand verimliliği</b></td><td class="tn">LE = −ΔG / ağır atom</td><td>Molekülü büyüterek güç kazanmak hüner değildir. Atom başına güç hünerdir.</td></tr>
+                <tr><td><b>Ligand verimliliği</b><br><span class="tn">Hopkins ve ark., 2004</span></td><td class="tn">LE = −ΔG / ağır atom</td><td>Molekülü büyüterek güç kazanmak hüner değildir. Atom başına güç hünerdir.</td></tr>
                 <tr><td><b>PAINS / yapısal uyarılar</b></td><td>desen eşleştirme</td><td>Her testte “aktif” çıkan, kimseye ilaç olmayan molekülleri ayıklar.</td></tr>
               </tbody>
             </table>
@@ -767,6 +907,7 @@ footer.alt p{max-width:72ch}
 
       <div class="not hoca"><span class="b">Hoca notu · bu bölümün can alıcı yeri</span>
         Yüksek sesle söyleyin ve tahtaya yazın: <b>“Yerleştirme skoru bir bağlanma afinitesi değildir.”</b> Kapsamlı bir karşılaştırmalı değerlendirmede incelenen yerleştirme programları ve skorlama fonksiyonlarının hiçbiri afinite için kullanışlı bir tahmin üretemedi (Warren ve ark., 2006). Skor <i>sıralama</i> ve <i>eleme</i> için kullanılır. −9,4 kcal/mol'lük bir skorla −8,9'u karşılaştırıp “bu daha güçlü” demek, bu atölyenin tek yasaklı cümlesidir.
+        <br><br><b>Kaçınılmaz soru, şimdiden cevaplayın:</b> “Peki Bölüm 5'te Boltz-2'nin afinite tahmininin ölçülen potensle korelasyon verdiği yazıyor, çelişmiyor mu?” Çelişmiyor, çünkü ikisi farklı şey söylüyor. Warren ve ark. klasik <i>yerleştirme skorlama fonksiyonlarının</i> afinite tahmin edemediğini gösterdi; bu bugün de geçerli. Yeni nesil yöntemlerin ayrı birer <i>afinite başlığı</i> (bir grup molekül üzerinde eğitilmiş ayrı bir tahmin katmanı) r ≈ 0,6 düzeyinde korelasyon verebiliyor — bu bir sıralama için yararlı, ama tek bir molekül için “K<sub>i</sub> şu kadar” demeye hâlâ yetmez. Kural değişmedi: <b>skor ve tahmin sıralar, ölçüm ölçer.</b>
       </div>
 
       <div class="etkinlik" id="e1">
@@ -880,7 +1021,7 @@ footer.alt p{max-width:72ch}
             <table>
               <thead><tr><th>Ölçüt</th><th>Tanım</th><th>Ne söyler</th></tr></thead>
               <tbody>
-                <tr><td><b>LE</b><br><span class="tn">ligand verimliliği</span></td><td class="tn">LE = −ΔG / ağır atom sayısı<br>≈ 1,37 × pIC<sub>50</sub> / HAC</td><td>Atom başına ne kadar bağlanma gücü aldık? Fragmanlarda yüksek olması beklenir.</td></tr>
+                <tr><td><b>LE</b><br><span class="tn">ligand verimliliği</span></td><td class="tn">LE = −ΔG / ağır atom sayısı<br>≈ 1,37 × pIC<sub>50</sub> / HAC<br><span style="opacity:.8">1,37 uydurma bir sayı değil: ΔG = −2,303·R·T·log K, ve 25–37 °C civarında 2,303·R·T ≈ 1,36–1,42 kcal/mol. Yani katsayı yalnızca birim çevirimidir.</span></td><td>Atom başına ne kadar bağlanma gücü aldık? Fragmanlarda yüksek olması beklenir.</td></tr>
                 <tr><td><b>LLE</b><br><span class="tn">lipofilik verimlilik</span></td><td class="tn">LLE = pIC<sub>50</sub> − logP</td><td>Gücü yağlılıkla mı satın aldık, yoksa gerçek bir etkileşimle mi kazandık?</td></tr>
               </tbody>
             </table>
@@ -905,7 +1046,7 @@ footer.alt p{max-width:72ch}
       <div class="bol-bas">
         <span class="rozet">Bölüm 5</span>
         <h2>Ligand ve yapı hazırlığı: sonucun hazırlığı değil, sonucun kendisi</h2>
-        <span class="butce tn">9 dk · 30–39</span>
+        <span class="butce tn">8 dk · 31–39</span>
       </div>
       <p class="ozet">Bu bölüm atölyenin tek uygulamalı bölümü. İddia şu: bir yerleştirme çalışmasının sonucunu, çoğu zaman skorlama fonksiyonu değil, ondan <b>önce</b> verilen hazırlık kararları belirler. Ve bu kararlar neredeyse hiç yazılmaz.</p>
 
@@ -956,7 +1097,7 @@ footer.alt p{max-width:72ch}
         <div class="mol3d" data-mol3d="ator">
           <header>
             <h3>Konformasyonel örnekleme: hangi geometri?</h3>
-            <p class="mini" style="margin:0">Atorvastatin, 12 dönebilen bağ</p>
+            <p class="mini" style="margin:0">Atorvastatin, 12 dönebilen bağ <span class="tn">(hidrojensiz sayım; hidrojen eklenince 14)</span></p>
           </header>
           <div class="sahne"><canvas></canvas></div>
           <div class="dugmeler">
@@ -985,7 +1126,7 @@ footer.alt p{max-width:72ch}
           <span class="ipucu">sürükleyerek döndürün</span>
         </div>
         <div class="olcum" data-olcum></div>
-        <p class="aciklama">Kristalde korunmuş kapak suyu, inhibitör ile iki kapak ucundaki Ile50/Ile50′ amid azotları arasında köprü kurar. Siklik üre iskelesi bu suyu yerinden eder: üre karboniline ait oksijen, suyun yaptığı iki hidrojen bağını doğrudan kendisi yapar (Lam ve ark., 1994). <b>Üst üste bindirilmiş iki yapıda bu iki atomun arası yalnızca 0,26 Å</b> — yani karbonil, suyun tam olarak durduğu yere oturuyor. Yukarıdaki mesafeler tahmin değil, ölçüm: 1HVR ve 1HXB girdilerinin kristal koordinatlarından hesaplanıp sayfaya gömülmüştür.</p>
+        <p class="aciklama">Solda duran 1HXB yapısı, hidroksietilamin izosterine dayanan sakinavirin proteaza bağlanma biçimini gösterir (Krohn ve ark., 1991). Kristalde korunmuş kapak suyu, inhibitör ile iki kapak ucundaki Ile50/Ile50′ amid azotları arasında köprü kurar. Siklik üre iskelesi bu suyu yerinden eder: üre karboniline ait oksijen, suyun yaptığı iki hidrojen bağını doğrudan kendisi yapar (Lam ve ark., 1994). <b>Üst üste bindirilmiş iki yapıda bu iki atomun arası yalnızca 0,26 Å</b> — yani karbonil, suyun tam olarak durduğu yere oturuyor. Yukarıdaki mesafeler tahmin değil, ölçüm: 1HVR ve 1HXB girdilerinin kristal koordinatlarından hesaplanıp sayfaya gömülmüştür.</p>
       </div>
 
       <div class="not derin"><span class="b">İleri not · bir dosyada su olmaması, orada su olmadığı anlamına gelmez</span>
@@ -1002,9 +1143,9 @@ footer.alt p{max-width:72ch}
         <div style="padding:14px 16px">
           <p class="mini" style="margin-top:0">Defter dört şeyi çalıştırarak gösterir ve hiçbir yerleştirme skoru hesaplamaz:</p>
           <ul class="sade">
-            <li><b>A ·</b> İbuprofenin nötr ve anyonik formu: tek protonun yeri cLogP'yi 3,07'den 1,74'e çeker — bölünme katsayısında yaklaşık 20 kat.</li>
+            <li><b>A ·</b> İbuprofenin nötr ve anyonik formu: tek protonun yeri cLogP'yi 3,07'den 1,74'e çeker — 1,33 log birimi, yani bölünme katsayısında yaklaşık 22 kat.</li>
             <li><b>B ·</b> Aynı molekül için H-bağı alıcısı sayısı, iki farklı tanımla: atorvastatinde 4'e karşı 7, siklosporinde 12'ye karşı 23. Hangi tanımı kullandığınızı yazmadıysanız sonuç tekrarlanabilir değildir.</li>
-            <li><b>C ·</b> ETKDGv3 ile üretilen 20 atorvastatin konformeri arasındaki ortalama RMSD ≈ 1,9 Å — yani <i>yalnızca başlangıç konformerini seçme biçiminiz</i>, bir pozu “doğru” saymak için kullanılan 2 Å eşiğiyle aynı mertebede belirsizlik üretir.</li>
+            <li><b>C ·</b> ETKDGv3 ile üretilen 20 atorvastatin konformeri arasındaki <b>ağır atom</b> ortalama ikili RMSD <b>≈ 2,0 Å</b> (beş tohumla 1,92–2,09; tohum 42 ile 2,04), çiftlerin yaklaşık yarısı 2 Å'dan uzak — yani <i>yalnızca başlangıç konformerini seçme biçiminiz</i>, bir pozu “doğru” saymak için kullanılan 2 Å eşiğiyle aynı mertebede belirsizlik üretir. Defter aynı sayıyı hidrojenler katılarak da hesaplatıyor: <b>2,63 Å</b>. Aynı konformerler, farklı ölçüt. <span class="tn">(RDKit 2026.09.3, ETKDGv3, tohum 42, MMFF94; beş tohumla ağır atom ortalaması 1,92–2,09 Å.)</span></li>
             <li><b>D ·</b> HIV-1 proteaz kompleksleri (1HXB ve 1HVR) py3Dmol ile, sular açık ve kapalı.</li>
           </ul>
           <p class="mini"><b>Nasıl açılır:</b> <span class="kod">cadd_atolye_defteri.ipynb</span> dosyasını Colab'da <span class="kod">Dosya → Not defteri yükle</span> ile açın. Kurulum hücresi ücretsiz Colab'da tipik olarak 30–60 saniye sürer; <b>atölyeden önce bir kez çalıştırıp bırakın</b>, sınıfta çıktıların hazır olması 4 dakika kazandırır.</p>
@@ -1025,6 +1166,86 @@ footer.alt p{max-width:72ch}
         <span class="butce tn">9 dk · 39–48</span>
       </div>
       <p class="ozet">Bağlanma, molekülün son sınavı değil ilk sınavı. Ağızdan alınan bir tabletin etken maddesinin hedefine varana dek geçtiği her kapı, bir kayıp kapısıdır. Tasarım masasında bu kapılar <i>bağlanmadan önce</i> düşünülür.</p>
+
+      <div class="sema-sar">
+        <svg class="sema" viewBox="0 0 1180 430" role="img" aria-label="Ağızdan alınan bir tabletin vücuttaki yolculuğu ve her kapıdaki kayıp">
+          <text class="bar-ad" x="20" y="26">Ağızdan alınan 100 mg etken maddenin yolculuğu — her kapı bir kayıp kapısı</text>
+          <text class="bar-alt" x="20" y="46">Kutudaki kırmızı oklar, molekülün sistemik dolaşıma hiç varamadan kaybedildiği yerleri gösterir.</text>
+
+          <rect class="organ" x="24"  y="70" width="150" height="86" rx="12"/>
+          <text class="organ-ad"  x="40" y="98">Ağız · tablet</text>
+          <text class="organ-alt" x="40" y="118">Dağılma, çözünme</text>
+          <text class="organ-alt" x="40" y="136">Polimorf, tuz, boyut</text>
+          <text class="bar-alt"   x="40" y="152" style="font-weight:600">L</text>
+
+          <path class="organ-ok" d="M 180 113 L 218 113"/>
+          <path class="organ-ok" d="M 212 108 L 222 113 L 212 118 Z" fill="currentColor"/>
+
+          <rect class="organ" x="228" y="70" width="150" height="86" rx="12"/>
+          <text class="organ-ad"  x="244" y="98">Mide</text>
+          <text class="organ-alt" x="244" y="118">pH 1–3</text>
+          <text class="organ-alt" x="244" y="136">İyonizasyon değişir</text>
+          <text class="organ-alt" x="244" y="152">Asitte bozunma riski</text>
+
+          <path class="organ-ok" d="M 384 113 L 422 113"/>
+          <path class="organ-ok" d="M 416 108 L 426 113 L 416 118 Z"/>
+
+          <rect class="organ" x="432" y="70" width="178" height="86" rx="12"/>
+          <text class="organ-ad"  x="448" y="98">İnce bağırsak</text>
+          <text class="organ-alt" x="448" y="118">pH ~6–7,5 · emilim</text>
+          <text class="organ-alt" x="448" y="136">Pasif difüzyon, taşıyıcı</text>
+          <text class="bar-alt"   x="448" y="152" style="font-weight:600">A</text>
+
+          <path class="organ-kayip" d="M 521 162 L 521 206"/>
+          <text class="organ-kayip-y" x="531" y="186">P-gp ile geri atılır · çözünmeyen kısım dışkıyla gider</text>
+
+          <path class="organ-ok" d="M 616 113 L 654 113"/>
+          <path class="organ-ok" d="M 648 108 L 658 113 L 648 118 Z"/>
+
+          <rect class="organ" x="664" y="70" width="178" height="86" rx="12"/>
+          <text class="organ-ad"  x="680" y="98">Bağırsak duvarı</text>
+          <text class="organ-alt" x="680" y="118">CYP3A4 burada da var</text>
+          <text class="organ-alt" x="680" y="136">İlk geçişin birinci yarısı</text>
+
+          <path class="organ-ok" d="M 848 113 L 886 113"/>
+          <path class="organ-ok" d="M 880 108 L 890 113 L 880 118 Z"/>
+
+          <rect class="organ" x="896" y="70" width="178" height="86" rx="12"/>
+          <text class="organ-ad"  x="912" y="98">Karaciğer</text>
+          <text class="organ-alt" x="912" y="118">Portal ven ile gelir</text>
+          <text class="organ-alt" x="912" y="136">Faz I (CYP) + Faz II</text>
+          <text class="bar-alt"   x="912" y="152" style="font-weight:600">M</text>
+
+          <path class="organ-kayip" d="M 985 162 L 985 204"/>
+          <text class="organ-kayip-y" x="962" y="226" text-anchor="end">İlk geçiş etkisi: biyoyararlanım bu yüzden %100'ün altındadır</text>
+
+          <path class="organ-ok" d="M 985 234 L 985 250"/>
+          <path class="organ-ok" d="M 980 244 L 985 254 L 990 244 Z"/>
+
+          <rect class="organ" x="432" y="258" width="642" height="74" rx="12"/>
+          <text class="organ-ad"  x="448" y="286">Sistemik dolaşım — buraya varan kısım “biyoyararlanım”dır</text>
+          <text class="organ-alt" x="448" y="308">Plazma proteinine bağlanma: yalnızca <tspan style="font-weight:600">serbest</tspan> kısım etkilidir · dağılım hacmi · kan–beyin bariyeri</text>
+          <text class="bar-alt"   x="1050" y="308" style="font-weight:600">D</text>
+
+          <path class="organ-ok" d="M 428 295 L 390 295"/>
+          <path class="organ-ok" d="M 396 290 L 386 295 L 396 300 Z"/>
+
+          <rect class="organ" x="204" y="258" width="218" height="74" rx="12"/>
+          <text class="organ-ad"  x="220" y="286">Hedef doku / reseptör</text>
+          <text class="organ-alt" x="220" y="308">Etki burada başlar</text>
+
+          <path class="organ-ok" d="M 753 340 L 753 372"/>
+          <path class="organ-ok" d="M 748 366 L 753 376 L 758 366 Z"/>
+          <rect class="organ" x="604" y="380" width="300" height="40" rx="12"/>
+          <text class="organ-ad"  x="620" y="406">Atılım: böbrek + safra</text>
+          <text class="bar-alt"   x="880" y="406" style="font-weight:600">E</text>
+
+          <text class="bar-alt" x="24" y="286" style="font-weight:600">Tasarım ölçütleri</text>
+          <text class="bar-alt" x="24" y="306">TPSA, logD₇‚₄</text>
+          <text class="bar-alt" x="24" y="324">Caco-2, BCS sınıfı</text>
+        </svg>
+        <p class="sema-kaydir">↔ Şemayı yatay kaydırarak görebilirsiniz.</p>
+      </div>
 
       <div class="akis">
         <div class="adim"><div class="nokta">L</div><div class="govde">
@@ -1067,10 +1288,10 @@ footer.alt p{max-width:72ch}
       </div>
 
       <div class="not hoca"><span class="b">Hoca notu</span>
-        Etkinlikteki beş örneğin hepsi “kuralı bozan” örnek — bilerek. Sonunda şunu toplayın: <b>Lipinski beş örneğin dördünde yanlış cevap verir, ama hangi soruyu sormamız gerektiğini doğru söyler.</b> Kuralı bilmek, kuralın nerede kırıldığını bilmekle birlikte öğretilir. Grubun tabanı zayıfsa yalnızca metformin + vankomisin + insülin'i yapın, diğer ikisini hızlı okuyun.
+        Etkinlikteki beş örneğin hepsi “kuralı bozan” örnek — bilerek. Sonunda şunu toplayın: <b>Lipinski beş örneğin yalnızca ikisinde doğru cevap verir, birinde soruyu bile sormaz, ama hangi soruyu sormamız gerektiğini doğru söyler.</b> (Metformin ve atorvastatinde kural ile sonuç uyuşur; siklosporinde kural açıkça yanılır; vankomisinde kural “oral olmaz” der ve <i>bu kez yanılmaz</i> ama nedeni kuralın gördüğü neden değildir; insülinde kural zaten geçerli değildir.) Kuralı bilmek, kuralın nerede kırıldığını bilmekle birlikte öğretilir. Grubun tabanı zayıfsa yalnızca metformin + vankomisin + insülin'i yapın, diğer ikisini hızlı okuyun.
       </div>
       <div class="not derin"><span class="b">İleri not</span>
-        ADMET tahmini CADD'in en kalabalık ve en güvenilmez köşesi: modeller yayınlanmış veri setlerinin kimyasal uzayına sıkı sıkıya bağlı, uygulanabilirlik alanı (applicability domain) dışında tahmin üretmeleri sessiz bir hata kaynağı. Bunun ne kadar sert olabildiğini gösteren yakın tarihli iki <span class="tn">ön baskı</span> var (ikisi de <b>hakemli değil</b>; sayıları değil yönü aktarın): birincisi TDC ADMET liderlik tablolarındaki modelleri denetliyor ve doğrulama/test seti örtüşmesi gibi kusurlar düzeltildiğinde sıralamaların yer değiştirdiğini, kasten aşırı uydurulmuş modellerin bile tablolarda üst sıralara çıkabildiğini bildiriyor. İkincisi, eşleştirilmiş iskelet (scaffold) kontrolüyle “tanıdık kimyanın dışına” çıkıldığında ADMET görevlerinde hatanın belirgin biçimde arttığını, en uç örnekte kan–beyin bariyeri sınıflamasında AUROC'un <b>0,879'dan 0,409'a</b> düştüğünü — yani rastgeleden kötü hâle geldiğini — rapor ediyor. Dersi tek cümle: <b>bu modeller eğitildikleri kimyasal uzayda iyidir; sizin yeni iskeletiniz tam olarak o uzayın dışındadır.</b> Bu yüzden bir ADMET tahmininin yanına her zaman araç adı, sürüm, erişim tarihi ve eğitim setine benzerlik yazılır.
+        ADMET tahmini CADD'in en kalabalık ve en güvenilmez köşesi: modeller yayınlanmış veri setlerinin kimyasal uzayına sıkı sıkıya bağlı, uygulanabilirlik alanı (applicability domain) dışında tahmin üretmeleri sessiz bir hata kaynağı. Bunun ne kadar sert olabildiğini gösteren yakın tarihli iki <span class="tn">ön baskı</span> var (ikisi de <b>hakemli değil</b>; sayıları değil yönü aktarın): birincisi TDC ADMET liderlik tablolarındaki modelleri denetliyor ve doğrulama/test seti örtüşmesi gibi kusurlar düzeltildiğinde sıralamaların yer değiştirdiğini, kasten aşırı uydurulmuş modellerin bile tablolarda üst sıralara çıkabildiğini bildiriyor. İkincisi, eşleştirilmiş iskelet (scaffold) kontrolüyle “tanıdık kimyanın dışına” çıkıldığında ADMET görevlerinde hatanın belirgin biçimde arttığını, en uç örnekte kan–beyin bariyeri sınıflamasının <b>yazı turadan daha kötü</b> hâle geldiğini rapor ediyor. (Bu ön baskıların tam künyesini doğrulayamadığımız için sayısal değerleri sayfaya koymuyoruz — kendi kuralımız bu.) Dersi tek cümle: <b>bu modeller eğitildikleri kimyasal uzayda iyidir; sizin yeni iskeletiniz tam olarak o uzayın dışındadır.</b> Bu yüzden bir ADMET tahmininin yanına her zaman araç adı, sürüm, erişim tarihi ve eğitim setine benzerlik yazılır.
         <br><br><b>Metabolit öngörüsü nereye geldi?</b> Chang ve ark. (2026) MetaCYP ile CYP izoformunun amino asit dizisini (ESM-2) ve substratın bağ düzeyi özelliklerini (Uni-Mol) çapraz modal dikkatle birleştirip hem metabolizma bağını (BoM) hem reaksiyon tipini tahmin ediyor; <span class="tn">geliştiricinin kendi raporladığı</span> değerler BoM için MCC 0,741 / ROC-AUC 0,956, reaksiyon tipi için MCC 0,796 / ROC-AUC 0,946. Bağımsız prospektif değerlendirme henüz görülmedi. Öğrenciye verilecek ayrım şu: <b>model molekülün neresinin oksitleneceğini makul doğrulukla söyleyebilir; o metabolitin aktif mi, toksik mi olduğunu ve ne kadar oluşacağını söyleyemez.</b> Faz I/Faz II tartışmasının farmakoloji ve toksikoloji dersleriyle birleştiği yer burasıdır. Fizyolojiye dayalı farmakokinetik (PBPK) modellemesi bu yüzden ayrı bir koldur: tahmin değil, ölçülmüş parametrelerle organ-kompartman simülasyonu — ilaç etkileşimi ve pediatrik dozlama başvurularında düzenleyici otoriteler tarafından kabul edilir.
       </div>
     </section>
@@ -1289,14 +1510,17 @@ footer.alt p{max-width:72ch}
         <h2>Sayfada atıf yapılan çalışmalar</h2>
         <span class="butce tn">APA 7</span>
       </div>
-      <p class="ozet">Aşağıdaki künyelerin tamamı doğrulanmıştır ve hepsi hakemli yayındır. Sayfadaki diğer sayısal eşikler ve ilaç örnekleri öğretim amacıyla, yaygın literatür değerleriyle verilmiştir ve ayrıca doğrulanmalıdır.</p>
+      <p class="ozet">Aşağıdaki künyelerin tamamı PubMed üzerinden tek tek doğrulanmıştır ve hepsi hakemli yayındır. Hemen altında, sayfada <b>atıfta bulunulan ama hakemli olmayan</b> kaynaklar ayrı bir kutuda listelenmiştir. Bu iki listenin dışında kalan sayısal eşikler ve ilaç örnekleri (molekül ağırlıkları, pH aralıkları, biyoyararlanım yüzdeleri, tarama ölçekleri) öğretim amacıyla yaygın literatür değerleriyle verilmiştir; <b>birincil kaynağa bağlanmamışlardır</b> ve bir yayında kullanılmadan önce ayrıca doğrulanmalıdır.</p>
       <ol>
         <li>Cao, D., Fan, Z., Yu, J., Chen, M., Jiang, X., Sheng, X., … Zheng, M. (2026). Evaluating generative models for structure-based drug discovery from de novo design to lead optimization. <i>Nature Communications, 17</i>(1), 9108. <a href="https://doi.org/10.1038/s41467-026-78105-8">https://doi.org/10.1038/s41467-026-78105-8</a></li>
+        <li>DiMasi, J. A., Grabowski, H. G., &amp; Hansen, R. W. (2016). Innovation in the pharmaceutical industry: New estimates of R&amp;D costs. <i>Journal of Health Economics, 47</i>, 20–33. <a href="https://doi.org/10.1016/j.jhealeco.2016.01.012">https://doi.org/10.1016/j.jhealeco.2016.01.012</a></li>
+        <li>Hopkins, A. L., Groom, C. R., &amp; Alex, A. (2004). Ligand efficiency: A useful metric for lead selection. <i>Drug Discovery Today, 9</i>(10), 430–431. <a href="https://doi.org/10.1016/S1359-6446(04)03069-7">https://doi.org/10.1016/S1359-6446(04)03069-7</a></li>
         <li>Chang, J., Huang, X., &amp; Tian, B. (2026). MetaCYP: A unified framework for prediction of cytochrome P450 metabolic sites and reaction types via multimodal deep learning. <i>Frontiers in Chemistry, 14</i>, 1869559. <a href="https://doi.org/10.3389/fchem.2026.1869559">https://doi.org/10.3389/fchem.2026.1869559</a></li>
         <li>Kim, J., Correy, G. J., Hall, B. W., Rachman, M. M., Mailhot, O., Togo, T., … Fraser, J. S. (2026). Large-scale prospective evaluation of co-folding across hundreds of Mac1-ligand complexes and three virtual screens. <i>eLife, 15</i>, e110475. <a href="https://doi.org/10.7554/eLife.110475">https://doi.org/10.7554/eLife.110475</a></li>
         <li>Kittelson, K. S., Martins, A. C. F., Santos, R. P., Celante, G., &amp; da Silva Gomes, R. (2026). Reproducibility, validation, and failure modes across classical and AI-driven molecular docking. <i>Journal of Computer-Aided Molecular Design, 40</i>(1), 16. <a href="https://doi.org/10.1007/s10822-026-00849-8">https://doi.org/10.1007/s10822-026-00849-8</a></li>
         <li>Krohn, A., Redshaw, S., Ritchie, J. C., Graves, B. J., &amp; Hatada, M. H. (1991). Novel binding mode of highly potent HIV-proteinase inhibitors incorporating the (R)-hydroxyethylamine isostere. <i>Journal of Medicinal Chemistry, 34</i>(11), 3340–3342. <a href="https://doi.org/10.1021/jm00115a028">https://doi.org/10.1021/jm00115a028</a></li>
         <li>Lam, P. Y. S., Jadhav, P. K., Eyermann, C. J., Hodge, C. N., Ru, Y., Bacheler, L. T., … Erickson-Viitanen, S. (1994). Rational design of potent, bioavailable, nonpeptide cyclic ureas as HIV protease inhibitors. <i>Science, 263</i>(5145), 380–384. <a href="https://doi.org/10.1126/science.8278812">https://doi.org/10.1126/science.8278812</a></li>
+        <li>Lipinski, C. A., Lombardo, F., Dominy, B. W., &amp; Feeney, P. J. (2001). Experimental and computational approaches to estimate solubility and permeability in drug discovery and development settings. <i>Advanced Drug Delivery Reviews, 46</i>(1–3), 3–26. <a href="https://doi.org/10.1016/S0169-409X(00)00129-0">https://doi.org/10.1016/S0169-409X(00)00129-0</a> <span class="tn">(1997'de aynı dergide yayımlanan özgün makalenin yeniden basımı; burada PubMed'den doğrulanabilen künye verilmiştir.)</span></li>
         <li>Lyu, J., Wang, S., Balius, T. E., Singh, I., Levit, A., Moroz, Y. S., … Irwin, J. J. (2019). Ultra-large library docking for discovering new chemotypes. <i>Nature, 566</i>(7743), 224–229. <a href="https://doi.org/10.1038/s41586-019-0917-9">https://doi.org/10.1038/s41586-019-0917-9</a></li>
         <li>Nelson, M. R., Tipney, H., Painter, J. L., Shen, J., Nicoletti, P., Shen, Y., … Sanseau, P. (2015). The support of human genetic evidence for approved drug indications. <i>Nature Genetics, 47</i>(8), 856–860. <a href="https://doi.org/10.1038/ng.3314">https://doi.org/10.1038/ng.3314</a></li>
         <li>Škrinjar, P., Eberhardt, J., Studer, G., Tauriello, G., Schwede, T., &amp; Durairaj, J. (2026). Evaluating generalization in protein–ligand cofolding methods. <i>Nature Structural &amp; Molecular Biology, 33</i>(5), 782–794. <a href="https://doi.org/10.1038/s41594-026-01797-5">https://doi.org/10.1038/s41594-026-01797-5</a></li>
@@ -1304,6 +1528,7 @@ footer.alt p{max-width:72ch}
         <li>Veber, D. F., Johnson, S. R., Cheng, H.-Y., Smith, B. R., Ward, K. W., &amp; Kopple, K. D. (2002). Molecular properties that influence the oral bioavailability of drug candidates. <i>Journal of Medicinal Chemistry, 45</i>(12), 2615–2623. <a href="https://doi.org/10.1021/jm020017n">https://doi.org/10.1021/jm020017n</a></li>
         <li>Warren, G. L., Andrews, C. W., Capelli, A.-M., Clarke, B., LaLonde, J., Lambert, M. H., … Head, M. S. (2006). A critical assessment of docking programs and scoring functions. <i>Journal of Medicinal Chemistry, 49</i>(20), 5912–5931. <a href="https://doi.org/10.1021/jm050362n">https://doi.org/10.1021/jm050362n</a></li>
         <li>Wong, C. H., Siah, K. W., &amp; Lo, A. W. (2019). Estimation of clinical trial success rates and related parameters. <i>Biostatistics, 20</i>(2), 273–286. <a href="https://doi.org/10.1093/biostatistics/kxx069">https://doi.org/10.1093/biostatistics/kxx069</a></li>
+        <li>Wouters, O. J., McKee, M., &amp; Luyten, J. (2020). Estimated research and development investment needed to bring a new medicine to market, 2009–2018. <i>JAMA, 323</i>(9), 844–853. <a href="https://doi.org/10.1001/jama.2020.1166">https://doi.org/10.1001/jama.2020.1166</a></li>
         <li>Zheng, J., Haberland, V., Baird, D., Walker, V., Haycock, P. C., Hurle, M. R., … Gaunt, T. R. (2020). Phenome-wide Mendelian randomization mapping the influence of the plasma proteome on complex diseases. <i>Nature Genetics, 52</i>(10), 1122–1131. <a href="https://doi.org/10.1038/s41588-020-0682-6">https://doi.org/10.1038/s41588-020-0682-6</a></li>
       </ol>
       <div class="not derin" style="margin-top:14px"><span class="b">Sayfada atıfta bulunulan, hakemli OLMAYAN kaynaklar</span>
@@ -1314,7 +1539,8 @@ footer.alt p{max-width:72ch}
           <li><b>MetaCYP başarım değerleri</b> hakemli bir makaleden gelir, ancak <i>geliştiricinin kendi</i> kıyaslamasıdır; bağımsız prospektif değerlendirme görülmemiştir.</li>
         </ul>
       </div>
-      <p class="mini" style="margin-top:14px"><b>Künyesi sayfaya eklenmesi gereken, henüz doğrulanmamış iki klasik:</b> Lipinski ve ark. (1997, <i>Adv Drug Deliv Rev</i>) beşler kuralı; ayrıca açılıştaki “10–15 yıl” süresi için bir kaynak. Bunları da doğrulayıp ekleyebilirim.</p>
+      <p class="mini" style="margin-top:14px"><b>Bilerek kaynaksız bıraktığımız tek şey:</b> “hedeften ruhsata 10–15 yıl” ifadesi. Literatürde çok tekrarlanır ama güvenilir tek bir birincil kaynağa bağlanamadığı için açılış kutularından çıkarıldı. Yerine, doğrulanabilen iki sayı kondu: maliyet (Wouters 2020 / DiMasi 2016) ve onkolojide faz geçiş oranı (Wong 2019).</p>
+      <p class="mini"><b>Yerleştirmede 2 Å eşiği</b> bir fizik sabiti değil, alanın benimsediği bir <i>uzlaşımdır</i>: kristal pozdan 2 Å'dan az sapan bir poz “doğru bulundu” sayılır. Warren ve ark. (2006) gibi karşılaştırmalı değerlendirmeler bu eşiği kullanır. Ligand büyüdükçe eşiğin aynı kalması bu uzlaşımın bilinen zayıflığıdır; bazı çalışmalar 1,5 Å ya da ligand boyuna göre ölçeklenen eşikler kullanır.</p>
     </section>
 
   </main>
@@ -1332,12 +1558,13 @@ footer.alt p{max-width:72ch}
 
   /* ---------- bölümler ve bütçeler (dakika) ---------- */
   var bolumler = [
-    {id:"",   ad:"Açılış",               dk:3},
-    {id:"b1", ad:"Genel akış",           dk:6},
-    {id:"bh", ad:"Hedef seçimi",         dk:7},
-    {id:"b2", ad:"İlaçlanabilirlik",     dk:7},
+    {id:"",   ad:"Açılış",               dk:2},
+    {id:"b0", ad:"Neden bu iş",          dk:5},
+    {id:"b1", ad:"Genel akış",           dk:5},
+    {id:"bh", ad:"Hedef seçimi",         dk:6},
+    {id:"b2", ad:"İlaçlanabilirlik",     dk:6},
     {id:"bt", ad:"Hit → lead",           dk:7},
-    {id:"bl", ad:"Ligand/yapı hazırlığı",dk:9},
+    {id:"bl", ad:"Ligand/yapı hazırlığı",dk:8},
     {id:"b3", ad:"Vücuttaki yolculuk",   dk:9},
     {id:"b4", ad:"Eczacı bakışı",        dk:5},
     {id:"b6", ad:"Kapanış",              dk:3}
@@ -1416,6 +1643,9 @@ footer.alt p{max-width:72ch}
   }
   ikili("dnot", "gizle-not");
   ikili("dderin", "gizle-derin");
+  /* İleri notlar kapalı başlar: öğrenci geri bildirimi — açık geldiğinde sayfa
+     "benim seviyem değil" izlenimi veriyor. Düğmeyle tek tıkta açılır. */
+  document.body.classList.add("gizle-derin");
 
 
 
